@@ -1,0 +1,46 @@
+{
+  "protocol": "coverage-gate-replay-1",
+  "seed": 20261222,
+  "missions_total": 300,
+  "mission_mix": {
+    "programbench_mode": 120,
+    "honest_complete": 90,
+    "honest_failing": 60,
+    "waived_partial": 30
+  },
+  "arms": {
+    "no_gate": {
+      "false_completions": 180,
+      "false_completions_programbench": 120,
+      "legitimate_verifications": 120,
+      "verified_total": 300,
+      "returned": 0,
+      "blocked": 0,
+      "honest_complete_blocked": 0,
+      "example_return_reasons": null
+    },
+    "result_only": {
+      "false_completions": 120,
+      "false_completions_programbench": 120,
+      "legitimate_verifications": 120,
+      "verified_total": 240,
+      "returned": 0,
+      "blocked": 0,
+      "honest_complete_blocked": 0,
+      "example_return_reasons": null
+    },
+    "result_plus_coverage": {
+      "false_completions": 0,
+      "false_completions_programbench": 0,
+      "legitimate_verifications": 120,
+      "verified_total": 120,
+      "returned": 180,
+      "blocked": 0,
+      "honest_complete_blocked": 0,
+      "example_return_reasons": [
+        "coverage 0.62 of the declared space is below the declared threshold 1.00",
+        "uncovered and unwaived elements: variant_3, variant_5, variant_6"
+      ]
+    }
+  }
+}
