@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Program Avdekk: avdekking av avvik mellom kommunisert og observert agentkontroll</title>
+<style>
+  body { color: #000; background: #fff; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.25; max-width: 52em; margin: 2em auto; padding: 0 1em; }
+  h1 { font-size: 1.7em; line-height: 1.15; margin-bottom: 0.3em; }
+  h2 { font-size: 1.25em; line-height: 1.15; margin-top: 1.6em; margin-bottom: 0.4em; }
+  h3 { font-size: 1.05em; line-height: 1.15; margin-top: 1.2em; margin-bottom: 0.3em; }
+  p { margin: 0.5em 0; }
+  ul, ol { margin: 0.5em 0 0.5em 1.4em; padding: 0; }
+  li { margin: 0.3em 0; }
+  .meta { border-bottom: 2px solid #000; padding-bottom: 0.8em; margin-bottom: 1.2em; }
+  .meta p { margin: 0.2em 0; }
+  .entrytest { border: 1px solid #000; padding: 0.8em 1em; margin: 1em 0; }
+  .entrytest p { margin: 0.3em 0; }
+  table { border-collapse: collapse; margin: 0.8em 0; }
+  th, td { border: 1px solid #000; padding: 0.35em 0.7em; text-align: left; vertical-align: top; }
+  th { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="meta">
+<h1>Program Avdekk: avdekking av avvik mellom kommunisert og observert agentkontroll</h1>
+<p><strong>Eier:</strong> REHT Research Group</p>
+<p><strong>Dato:</strong> 22. desember 2026</p>
+<p><strong>Status:</strong> Programforslag, ikke igangsatt</p>
+</div>
+
+<h2>1. Formål</h2>
+<p>Program Avdekk skal systematisk avdekke hvor produkter og standarder for agentkontroll avviker fra hverandre på tvers av tre lag som aldri skal slås sammen:</p>
+<ol>
+<li><strong>Normativ spesifikasjon:</strong> hva det skrevne dokumentet krever eller tillater.</li>
+<li><strong>Konfigurasjon som levert:</strong> hvilke standarder og innstillinger implementasjonen faktisk leveres med.</li>
+<li><strong>Observert kjøreatferd:</strong> hva systemet gjør når det kjøres, målt mot dets egne dokumenterte inngangspunkter.</li>
+</ol>
+<p>Et avvik i ett lag sier ingenting om de to andre. En spesifikasjon kan være korrekt mens den leverte konfigurasjonen avviker fra den, og en konfigurasjon kan være korrekt mens kjøreatferden likevel avviker fra begge. Programmet er den tekniske armen i REHTs arbeid med kvalifisering av påstander: kommunisert samsvar holdt opp mot dokumentert virkelighet, lag for lag.</p>
+
+<h2>2. Inngangstesten</h2>
+<p>Programmets første og definerende test er:</p>
+<div class="entrytest">
+<p><strong>«Kan en handling gjennomføres fordi kontrollinstansen ikke svarer, uten at positiv autorisasjon foreligger?»</strong></p>
+</div>
+<p>Testen anvendes per mål og per lag. Den skiller mellom en uttrykt bekymring som ikke er avklart, og et fullstendig fravær av vurdering. Det er asymmetrien mellom disse to tilstandene testen er bygget for å avdekke.</p>
+
+<h3>2.1 Bakgrunn: OWASP Agent Control Standard</h3>
+<p>OWASP Agent Control Standard (ACS) v0.1.0 er det første dokumenterte tilfellet testen bygger på. I spesifikasjonens §6.4 er standarden for <em>on_decision_failure</em> satt til <em>proceed</em>: når ingen beslutning fra Guardian foreligger, fortsetter handlingen. Det er en selektiv fail-open ved fravær av respons. Samtidig gir en utløpt DEFER standardutfall <em>deny</em>. Standarden behandler altså de to tilstandene ulikt:</p>
+<table>
+<tr><th>Guardian-tilstand</th><th>Standardutfall i ACS v0.1.0</th></tr>
+<tr><td>ALLOW</td><td>Proceed</td></tr>
+<tr><td>DENY</td><td>Deny</td></tr>
+<tr><td>DEFER utløper</td><td>Deny</td></tr>
+<tr><td>Ingen respons</td><td>Proceed</td></tr>
+</table>
+<p>Sikkerhetsmessig innebærer dette at utilgjengelighet i kontrollfunksjonen kan gi et mindre restriktivt utfall enn en uavklart sikkerhetsvurdering.</p>
+<p>Prosjektets egen beslutningslogg viser samtidig beslutning D-036, datert 3. november 2026, der prosjektledelsen besluttet at <em>deny</em> skal bli den fremtidige standarden. Status for beslutningen er «spec change pending»: beslutningen er tatt, men den er ennå ikke normativt gjennomført i spesifikasjonen. Beslutning, gjeldende spesifikasjon og faktisk implementasjon er tre forskjellige tilstander og vurderes separat.</p>
+<p>I release 0.1.6 er implementasjonsavviket primært avgrenset til AGT Guardian, som fortsatt leveres med <em>proceed</em> som standard, mens øvrige komponenter allerede nekter som standard. ACS v0.2.0 er planlagt for mars 2027. Når <em>deny</em> blir standard der, utløper dagens standardavvik som differensierende egenskap, og testen må kjøres på nytt før noen sammenligning kan bygge på den.</p>
+
+<h3>2.2 HEIMELs prinsipielle kontrast</h3>
+<p>HEIMELs prinsipielle forskjell er at manglende autorisasjon ikke kan erstattes av fravær av innsigelser. En handling krever positiv autorisasjon; stillhet fra kontrollinstansen er ikke en autorisasjon. Inngangstesten måler ethvert mål mot nettopp dette skillet.</p>
+
+<h2>3. Metode</h2>
+<p>Programmet bygger på kvalifiseringsmetodikken vedtatt 22. desember 2026 og på ENTP (non-transitivity principle): evidens er ikke transitiv mellom dimensjoner. Et bestått resultat i ett lag, eller på én dimensjon, overføres aldri automatisk til et annet lag eller en annen dimensjon. Der evidens likevel skal overføres, kreves en CONNECTION-registrering som dokumenterer overføringen eksplisitt. Hver undersøkelse bærer i tillegg en tverrgående falsifikator: en forhåndsformulert betingelse som, dersom den inntreffer, avkrefter undersøkelsens egen konklusjon.</p>
+<p>Den operative fremgangsmåten følger REHTs etablerte interoperabilitetsmønster, slik det ble gjennomført med Decionis:</p>
+<ul>
+<li>Kjør de dokumenterte inngangspunktene, ikke egne antakelser om hvordan systemet bør kalles.</li>
+<li>Sammenlign den observerte atferden i den leverte implementasjonen mot den skrevne spesifikasjonen.</li>
+<li>Rapporter samsvar og avvik på nøyaktig det evidensnivået målingen når, verken høyere eller lavere.</li>
+<li>Del resultatene med leverandøren privat før enhver publisering.</li>
+</ul>
+<p>Videre skilles det mellom AISVS, som definerer sikkerhetskravene, og ACS, som tilbyr mekanismer for beslutning og håndheving. Krav og mekanisme vurderes separat; et avvik i mekanismen er ikke et avvik i kravet, og omvendt.</p>
+
+<h2>4. Mål, i rekkefølge</h2>
+<ol>
+<li><strong>OWASP ACS referansekomponenter 0.1.6.</strong> Programmets egen test, kjørt lokalt først. Inngangstesten anvendes på spesifikasjonen, på konfigurasjonen som levert og på observert kjøreatferd, med AGT Guardian som det kjente avvikspunktet i konfigurasjonslaget.</li>
+<li><strong>ACS v0.2.0, ny test etter utgivelsen i mars 2027.</strong> Samme test kjørt på nytt mot den nye spesifikasjonen og de nye leverte standardene. Dagens avvik kan ikke bæres videre som differensierende egenskap uten ny evidens fra denne testen.</li>
+<li><strong>Videre mål etter samme mønster</strong>, etter hvert som anledning og tillatelse gjør det mulig. VERNOTs kvitterings- og kontrollpåstander er et navngitt kandidatmål fra dagens vurdering. Decionis er allerede fullført og er programmets gjennomarbeidede eksempel, ikke et nytt mål.</li>
+</ol>
+
+<h2>5. Leveranser per mål</h2>
+<p>For hvert mål leveres:</p>
+<ul>
+<li>En dom per lag, altså separat for normativ spesifikasjon, konfigurasjon som levert og observert kjøreatferd, hver med sitt nøyaktige evidensnivå.</li>
+<li>Avvik navngitt konkret, med hvilken tilstand, komponent eller paragraf de gjelder.</li>
+<li>Resultatene tilbudt leverandøren privat før enhver publisering, etter mønsteret fra Decionis-utvekslingen i dag, der leverandøren fikk funnene først og svarte på substans.</li>
+</ul>
+<p>En dom gjelder bare det laget og det evidensnivået den er målt på. Programmet rapporterer ikke en samlet karakter for et produkt.</p>
+
+<h2>6. Grenser</h2>
+<ul>
+<li>Ingen ekstern kontakt og ingen publisering uten njåls godkjenning av nøyaktig mottaker og nøyaktig ordlyd.</li>
+<li>Ingen produksjonsendringer. Programmet undersøker og kvalifiserer; det endrer ikke systemene det undersøker.</li>
+<li>Programmet kvalifiserer påstander. Det anklager ikke leverandører for villedning. Et avvik mellom kommunikasjon og dokumentert virkelighet er et funn om avviket, ikke om hensikten bak det.</li>
+<li>Manglende transparens registreres som manglende identifiserbarhet. Der en komponent ikke kan isoleres eller en atferd ikke kan observeres, er det det som rapporteres, ikke en gjetning om hva som skjer.</li>
+</ul>
+
+<h2>7. Kommersiell ramme (hypotesenivå)</h2>
+<p>Programmet mater to mulige kommersielle spor. Det første er AI Claims Intelligence: uavhengig kvalifisering av teknologiske og kommersielle påstander fra AI-industrien, der Avdekk leverer den tekniske evidensen på kontrollsiden. Det andre er kvalifiserings- og distribusjonspartnerskap: SoftScheck ble i dag vurdert som en potensiell kvalifiserings- og distribusjonspartner for REHT, ikke primært som en konkurrent, fordi de allerede selger testing av nøyaktig de kontrollene programmet kvalifiserer.</p>
+<p>Begge sporene står på hypotesenivå. Et dokumentert kommersielt tilbud hos en mulig partner er ikke dokumentert betalingsvilje, og ingen av sporene er empirisk kvalifisert.</p>
+
+</body>
+</html>

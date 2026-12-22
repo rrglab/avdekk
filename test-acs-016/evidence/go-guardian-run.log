@@ -1,0 +1,1 @@
+guardian: policy.evaluator is agt, but this guardian was built without the AGT evaluator: build it with make example-runtime, which builds AGT's runtime library and compiles with cgo and the agteval tag

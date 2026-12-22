@@ -1,0 +1,8 @@
+tests/common/test_serverhello_contract.py::ServerHelloContract::test_real_python_guardian_returns_a_signed_direct_result
+tests/common/test_serverhello_contract.py::ServerHelloContract::test_real_python_guardian_returns_a_signed_direct_result
+tests/common/test_serverhello_contract.py::ServerHelloContract::test_unknown_fields_do_not_change_result_extraction
+  /home/hatch/workspace/program-avdekk-2026-12-22/test-acs-016/src/adapters/src/acs/testing/harness.py:133: DeprecationWarning: jsonschema.RefResolver is deprecated as of v4.18.0, in favor of the https://github.com/python-jsonschema/referencing library, which provides more compliant referencing behavior as well as more flexible APIs for customization. A future release will remove RefResolver. Please file a feature request (on referencing) if you are missing an API for the kind of customization you need.
+    from jsonschema.validators import RefResolver
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 7 warnings, 6 subtests passed in 17.89s

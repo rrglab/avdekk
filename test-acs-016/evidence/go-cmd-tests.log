@@ -1,0 +1,6 @@
+ok  	github.com/GenAI-Security-Project/agent-control-standard/reference-implementations/agt-go/internal/mcp	0.014s
+ok  	github.com/GenAI-Security-Project/agent-control-standard/reference-implementations/agt-go/internal/method	0.084s
+ok  	github.com/GenAI-Security-Project/agent-control-standard/reference-implementations/agt-go/internal/observedagent	0.131s
+ok  	github.com/GenAI-Security-Project/agent-control-standard/reference-implementations/agt-go/internal/schema	0.260s
+ok  	github.com/GenAI-Security-Project/agent-control-standard/reference-implementations/agt-go/internal/tscases	0.021s
+?   	github.com/GenAI-Security-Project/agent-control-standard/reference-implementations/agt-go/internal/tscases/record	[no test files]

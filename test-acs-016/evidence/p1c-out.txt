@@ -1,0 +1,1 @@
+{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "ACS adapter: session refused (secret_too_short)", "additionalContext": "ACS blocked this tool call: ACS adapter: session refused (secret_too_short)"}, "systemMessage": "ACS blocked this tool call: ACS adapter: session refused (secret_too_short)"}

@@ -1,0 +1,5 @@
+--- FAIL: TestEventRotationReportsAFilesystemError (0.00s)
+    jsonl_audit_file_unix_test.go:101: a rotation in an unreadable directory succeeded
+FAIL
+FAIL	github.com/GenAI-Security-Project/agent-control-standard/reference-implementations/agt-go/guardian	10.538s
+FAIL

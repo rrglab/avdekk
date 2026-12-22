@@ -1,0 +1,1 @@
+guardian: security.hmac_secret_file "/home/hatch/workspace/program-avdekk-2026-12-22/test-acs-016/src/reference-implementations/agt-go/.acs/hmac-secret": the HMAC secret is not standard base64: illegal base64 data at input byte 6

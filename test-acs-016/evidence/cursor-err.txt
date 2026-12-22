@@ -1,0 +1,1 @@
+acs-adapter: missing event name argument (usage: acs_adapter.py <event_name>)

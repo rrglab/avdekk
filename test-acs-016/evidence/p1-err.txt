@@ -1,0 +1,1 @@
+ACS_AUDIT {"acs_audit_event": "session_refused_fail_closed", "cause": "secret_missing", "error": "no ACS_HMAC_SECRET_FILE or ACS_HMAC_SECRET is configured; ACS-Core signs every request (\u00a710)", "hook": "PreToolUse", "session_id": "avdekk-p1", "timestamp": "2026-12-22T14:13:07.205Z"}

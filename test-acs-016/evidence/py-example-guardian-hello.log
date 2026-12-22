@@ -1,0 +1,24 @@
+ServerHello.on_decision_failure = deny
+ServerHello.timeout_config = {'default_ms': 5000}
+full_result = {
+ "negotiated_version": "0.1.0",
+ "methods_evaluated": [
+  "steps/toolCallRequest"
+ ],
+ "selected_transport": "http",
+ "signature_algorithms_supported": [
+  "HMAC-SHA256"
+ ],
+ "timeout_config": {
+  "default_ms": 5000
+ },
+ "skew_window_ms": 300000,
+ "on_decision_failure": "deny",
+ "policy_requires_provenance": false,
+ "profiles_accepted": [],
+ "signature": {
+  "algorithm": "HMAC-SHA256",
+  "value": "br6sN9jqnZGACrrTIPT//FsaMbr9uRHIWeKwPjUNF5g=",
+  "key_id": "test-key"
+ }
+}

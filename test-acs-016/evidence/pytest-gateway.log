@@ -1,0 +1,4 @@
+FAILED src/adapters/gateway/tests/test_late_answers.py::test_an_answer_late_on_arrival_keeps_sent
+FAILED src/adapters/gateway/tests/test_late_answers.py::test_a_discard_failure_after_the_loop_gave_up_still_retires
+FAILED src/adapters/gateway/tests/test_late_answers.py::test_a_bare_discard_failure_is_audited_by_its_repr
+46 failed, 3 passed in 99.54s (0:01:39)

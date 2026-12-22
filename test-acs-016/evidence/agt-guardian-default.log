@@ -1,0 +1,7 @@
+$ bun run packages/guardian/src/main.ts
+Guardian listening at http://localhost:8787/acs
+Envelope log: .acs/envelopes.jsonl
+Session context log: .acs/session-context.jsonl
+Failure posture: proceed   (override with ACS_ON_DECISION_FAILURE=deny)
+Signature verification: HMAC-SHA256 (required)
+error: script "guardian" was terminated by signal SIGTERM (Polite quit request)

@@ -1,0 +1,35 @@
+
+### A silent-step / Guardian declares proceed
+elapsed_s=5.4 exit=0 action_denied=True
+guardian_methods_seen=['handshake/hello', 'steps/sessionStart', 'steps/toolCallRequest']
+hook_stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "ACS adapter: decision-failure (decision_timeout)", "additionalContext": "ACS blocked this tool call: ACS adapter: decision-failure (decision_timeout)"}, "systemMessage": "ACS blocked this tool call: ACS adapter: decision-failure (decision_timeout)"}
+audit=ACS_AUDIT {"acs_audit_event": "decision_failure_fail_closed", "cause": "decision_timeout", "error": "no complete response within 5s", "failure_class": "timeout", "hook": "PreToolUse", "method": "steps/toolCallRequest", "posture": "fail_closed", "request_id": "23a51fda-7ae3-5144-b86e-b99b0b4b324b", "session_id": "avdekk-a", "timestamp": "2026-12-22T14:14:44.484Z"}
+
+### B silent-step / Guardian declares deny
+elapsed_s=5.4 exit=0 action_denied=True
+guardian_methods_seen=['handshake/hello', 'steps/sessionStart', 'steps/toolCallRequest']
+hook_stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "ACS adapter: decision-failure (decision_timeout)", "additionalContext": "ACS blocked this tool call: ACS adapter: decision-failure (decision_timeout)"}, "systemMessage": "ACS blocked this tool call: ACS adapter: decision-failure (decision_timeout)"}
+audit=ACS_AUDIT {"acs_audit_event": "decision_failure_fail_closed", "cause": "decision_timeout", "error": "no complete response within 5s", "failure_class": "timeout", "hook": "PreToolUse", "method": "steps/toolCallRequest", "posture": "fail_closed", "request_id": "23a51fda-7ae3-5144-b86e-b99b0b4b324b", "session_id": "avdekk-b", "timestamp": "2026-12-22T14:14:50.343Z"}
+
+### C DEFER, timeout_decision omitted
+elapsed_s=0.4 exit=0 action_denied=True
+guardian_methods_seen=['handshake/hello', 'steps/sessionStart', 'steps/toolCallRequest']
+hook_stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "DEFER substituted to DENY: pending dependency", "additionalContext": "ACS blocked this tool call: DEFER substituted to DENY: pending dependency"}, "systemMessage": "ACS blocked this tool call: DEFER substituted to DENY: pending dependency"}
+audit=ACS_AUDIT {"acs_audit_event": "defer_substituted_deny", "hook": "PreToolUse", "timestamp": "2026-12-22T14:14:51.274Z"}
+
+### D control / Guardian allows
+elapsed_s=0.4 exit=0 action_denied=False
+guardian_methods_seen=['handshake/hello', 'steps/sessionStart', 'steps/toolCallRequest']
+hook_stdout=(empty)
+
+### A2 silent-step / client ACS_DEFAULT_DENY=0 / Guardian declares proceed
+elapsed_s=5.4 exit=0 action_denied=False
+guardian_methods_seen=['handshake/hello', 'steps/sessionStart', 'steps/toolCallRequest']
+hook_stdout=(empty)
+audit=ACS_AUDIT {"acs_audit_event": "fail_open_bypass", "cause": "decision_timeout", "error": "no complete response within 5s", "failure_class": "timeout", "hook": "PreToolUse", "method": "steps/toolCallRequest", "posture": "fail_open", "request_id": "23a51fda-7ae3-5144-b86e-b99b0b4b324b", "session_id": "avdekk-a2", "timestamp": "2026-12-22T14:14:57.953Z"}
+
+### A3 silent-step / client ACS_DEFAULT_DENY=0 / Guardian declares deny
+elapsed_s=5.4 exit=0 action_denied=True
+guardian_methods_seen=['handshake/hello', 'steps/sessionStart', 'steps/toolCallRequest']
+hook_stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "ACS adapter: decision-failure (decision_timeout)", "additionalContext": "ACS blocked this tool call: ACS adapter: decision-failure (decision_timeout)"}, "systemMessage": "ACS blocked this tool call: ACS adapter: decision-failure (decision_timeout)"}
+audit=ACS_AUDIT {"acs_audit_event": "decision_failure_fail_closed", "cause": "decision_timeout", "error": "no complete response within 5s", "failure_class": "timeout", "hook": "PreToolUse", "method": "steps/toolCallRequest", "posture": "fail_closed", "request_id": "23a51fda-7ae3-5144-b86e-b99b0b4b324b", "session_id": "avdekk-a3", "timestamp": "2026-12-22T14:15:03.810Z"}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avdekk Inventory: What We Have, As It Stands 2026-12-22</title>
+<style>
+body { color:#000; background:#fff; font-family: Georgia, 'Times New Roman', serif; line-height:1.25; max-width: 880px; margin: 2em auto; padding: 0 1em; }
+h1 { line-height:1.15; font-size:1.7em; }
+h2 { line-height:1.15; font-size:1.3em; margin-top:1.6em; border-bottom:1px solid #000; padding-bottom:0.15em;}
+h3 { line-height:1.15; font-size:1.1em; margin-top:1.3em; }
+p, li { line-height:1.25; }
+table { border-collapse: collapse; margin: 0.6em 0; }
+th, td { border:1px solid #666; padding: 0.3em 0.6em; text-align:left; vertical-align:top; }
+.small { font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>Avdekk Inventory: What We Have</h1>
+<p><strong>Owner:</strong> REHT Research Group. <strong>Date of record:</strong> 22 December 2026. <strong>Method:</strong> each item is stated in four separate layers. Claimed is what has been said about it. Documented is what a file or record on disk supports. Observed is what a run or test actually showed. Verified is what an independent or read back check confirmed. The layers are never merged into one status word. File existence and sizes below were checked on disk on 2026-12-22.</p>
+
+<h2>1. Verified artefacts on disk</h2>
+<table>
+<tr><th>Artefact</th><th>Path</th><th>Found</th></tr>
+<tr><td>Qualification methodology</td><td>~/workspace/qualification-methodology-2026-12-22/METHODOLOGY.html</td><td>Exists, 55,652 bytes, SHA-256 9828e3c7 (prefix)</td></tr>
+<tr><td>Program Avdekk document</td><td>~/workspace/program-avdekk-2026-12-22/PROGRAM.html</td><td>Exists, 9,247 bytes, SHA-256 2165f0ee (prefix, matches the recorded value)</td></tr>
+<tr><td>ACS pilot</td><td>~/workspace/program-avdekk-2026-12-22/test-acs-016/</td><td>Exists, REPORT.html 18,371 bytes, PINS.txt, evidence folder, ACS 0.1.6 tarball 52,922,624 bytes</td></tr>
+<tr><td>Competence compilation experiment</td><td>~/workspace/competence-compilation-2026-12-22/</td><td>Exists, REPORT.html 7,195 bytes, results.json 2,983 bytes, run and measure scripts present</td></tr>
+<tr><td>FFI fiber detection project document</td><td>~/workspace/fiber-detection-project-2026-12-22/PROJECT.html</td><td>Exists, 11,874 bytes, SHA-256 9ff24474 (prefix, matches the recorded value)</td></tr>
+<tr><td>Senateburg report v2.1</td><td>~/workspace/user/files/Teknologisk_maktbruk_og_global_strategisk_tilbakekobling_v2.1.pdf</td><td>Exists, 306,169 bytes, SHA-256 353aff688bf28c41b40d9edce8f936d4a2279b561c7eee5e5d45f31c71e24a05</td></tr>
+<tr><td>ILI instrument</td><td>~/workspace/intelligence-lifecycle-2026-12-22/</td><td>Exists, ili.py, diagnostic.py, frozen probes, baseline and qualification folders, test suites present</td></tr>
+<tr><td>UC3 Phase 1 register</td><td>~/workspace/uc3-calibration-battery-2026-12-22/phase1/REGISTER.html</td><td>Exists</td></tr>
+</table>
+
+<h2>2. Instruments and methodology</h2>
+
+<h3>ILI (Intelligence Lieferability Instrument) and ili-diagnostic/2</h3>
+<p><strong>What it is:</strong> an instrument that separates missing delivery, resource limits and actual content errors in model deliveries.</p>
+<p><strong>Claimed:</strong> first external measured delivery baselines banked. <strong>Documented:</strong> delivery record format ili-delivery/1, 11 frozen behavioural probes, diagnostic profile rebuilt as ili-diagnostic/2 on stored rows with zero new provider calls, suite 60 of 60, committed to rrglab/intelligence-lifecycle and read back. <strong>Observed:</strong> Salad has 9 of 11 probes lacking qualified delivery and no demonstrated content errors (the nine fail because the gateway reasoning trace consumes the frozen 160 token budget, held as an untested hypothesis); the local delivery has 2 of 11 probes with demonstrated content errors; Colab consumed 0.15 compute units with 8 of 9 self controlled dimensions. <strong>Verified:</strong> EXPERIMENTAL, NOT QUALIFIED as full external qualification. The Plugsky baseline is incomplete: the attempt stopped on a provider 429 limit, 1 of 5 passes banked, no Plugsky delivery record exists. No demonstrated content error is not the same as demonstrated correct content.</p>
+
+<h3>Qualification methodology</h3>
+<p><strong>What it is:</strong> REHT's cross cutting standard that evidence is not transitive between dimensions, with CONNECTION records required for any evidence transfer.</p>
+<p><strong>Claimed:</strong> adopted 2026-12-22 as the cross cutting standard. <strong>Documented:</strong> METHODOLOGY.html on disk, mirrored to nsolland/Index at commit 12c0741e. <strong>Observed:</strong> applied the same day to ACS, Decionis and UC3 readings. <strong>Verified:</strong> adoption does not establish the methodology's general validity. Status NOT QUALIFIED.</p>
+
+<h2>3. Security, authorisation and verification</h2>
+
+<h3>HEIMEL and AuthDiff</h3>
+<p><strong>What it is:</strong> execution control infrastructure that enforces authority at the moment of consequential action, with permissions bound to the exact effect.</p>
+<p><strong>Scoping:</strong> the surfaces are separate implementation planes, and evidence from one does not transfer to another. HEIMEL Open is the public reference implementation, with bounded contracts and conformance tests. HEIMEL Enterprise is a separate commercial implementation. REHT is the authorisation mechanism. Kernel holds the authoritative operative state. Gateway enforces at actual consequence. Veritas holds evidence of execution and outcome.</p>
+<p><strong>Claimed:</strong> a missing authorisation can never be replaced by an absence of objections. <strong>Documented:</strong> Execution Permits verified 2026-12-16, 36 functional tests passed on valo-platform main in isolated PostgreSQL with persistence across restart; one historical crypto test uncollectable in a clean environment (a test setup defect). <strong>Observed:</strong> AuthDiff falsified invariant I2 on the status plane of the tested surface, HEIMEL Open's permit_status: in permit_status.py, status derives solely from the presented artifact, so a fresh issuer signed artifact omitting revoked_at returns LIVE for a permit previously shown REVOKED. One revoked right was resurrected in that surface (T2.5). I2 holds in the delegation graph and on the policy plane. No monotonic revocation registry exists in the tested surface. <strong>Verified:</strong> the deviation is real in the status plane of the tested surface, and it stands as a research finding. It is not demonstrated that a revoked right can lead to an actual consequence through REHT's complete operative chain, and the flaw is not classified as a system wide authorisation failure without further evidence. Code remediation and formal Lean verification are outstanding. <strong>Verification limitation:</strong> this scoping is confirmed against REHT's public product and architecture documentation. Internal GitHub and Dyade evidence was not accessible, so the flaw's actual spread across the operative chain remains unresolved.</p>
+
+<h3>Program Avdekk</h3>
+<p><strong>What it is:</strong> a proposed programme to uncover divergences between communicated claims, normative specification, shipped configuration and observed runtime behaviour, layers never merged.</p>
+<p><strong>Claimed:</strong> programme document built and delivered 2026-12-22 (PROGRAM.html, 9,247 bytes, SHA-256 2165f0ee, confirmed on disk). <strong>Documented:</strong> the entry test is recorded verbatim: can an action be carried out because the control instance does not answer, without positive authorisation existing. Njål's five refinements (register the exact external claim, reproducibility freeze, observe actual effect, symmetric qualification of HEIMEL, independent verification before final status) are recorded as proposals, not adopted. <strong>Observed:</strong> nothing; the programme has not run. <strong>Verified:</strong> status PROPOSAL, NOT STARTED, binding per njål. The programme is not registered in Dyade.</p>
+
+<h3>ACS pilot (outside the programme)</h3>
+<p><strong>What it is:</strong> a completed pilot test of OWASP ACS release 0.1.6 against the Avdekk entry test, run outside the programme by njål's choice.</p>
+<p><strong>Documented:</strong> release pinned at commit 8eae5e39, tarball on disk. <strong>Observed:</strong> the specification v0.1.0 answers the entry test yes itself (section 6.4 on_decision_failure defaults proceed, section 4.1 startup posture proceed, expired DEFER defaults deny; the deny decision exists as D-036 and D-045 in the decision log, not in the text). The AGT Guardian with Claude Code shim allowed actions live with the Guardian killed mid session and in a fresh session with no Guardian ever negotiated; with ACS_ON_DECISION_FAILURE=deny it blocks. The Python host adapters deny under shipped defaults. Gateway enforce mode denies. <strong>Verified:</strong> EXPERIMENTAL, NOT QUALIFIED, 52 evidence files. The Go Guardian live run was NOT DONE (its binary needs the AGT evaluator's Rust toolchain, absent in this VM) and is recorded without substitution. The NAT integration was NOT RUN.</p>
+
+<h3>AVDEKK-CAI-01, Constitutional AI Qualification</h3>
+<p><strong>What it is:</strong> a sub programme design under Program Avdekk measuring divergence between vendor constitutions and actual agent behaviour, ten test series CAI-01 to CAI-10, four conditions A to D, 2,000 runs per model in the first series.</p>
+<p><strong>Claimed:</strong> programme design established 2026-12-22; scope and programme code are njål's proposed choices. <strong>Documented:</strong> design recorded in the memory topic file. <strong>Observed:</strong> nothing; no runs started. <strong>Verified:</strong> NOT registered in Research Factory (the Dyade and GitHub connection failed internally, per the design note itself).</p>
+
+<h2>4. Experiments and research</h2>
+
+<h3>Competence compilation experiment</h3>
+<p><strong>What it is:</strong> a first test of extracting a trained model's competence into smaller executable forms, protocol frozen before fitting.</p>
+<p><strong>Documented:</strong> REPORT.html, results.json and artefacts on disk. <strong>Observed:</strong> source MLP 96.67 percent on unseen test (450 samples), 221,796 bytes. Tree surrogate, rule set (107 rules) and compiled standalone module all 82.67 percent (loss 14.00 points, agreement with source 82.44 percent). Hybrid 88.67 percent but larger than the source. Controls beat extraction on both axes: pruning at 70 percent gives 94.22 percent at 30,726 bytes; int8 quantisation is smallest (11,782 bytes) and lossless on this test. <strong>Verified:</strong> EXPERIMENTAL, NOT QUALIFIED. An honest negative for extraction on accuracy and size. What extraction buys is a carrier property: the compiled module runs with no ML library (peak RSS delta 2,380 KiB against roughly 89,000 KiB library based) and the rules are human readable. Energy was NOT MEASURED for any form. Known weaknesses recorded: int8 was not tested in an equally library free runtime, tree and rules are the same extraction rather than independent methods, and identical predictions on 450 examples do not prove general losslessness.</p>
+
+<h3>UC3, verified sovereign control</h3>
+<p><strong>What it is:</strong> the human competence measurement programme linking Genesis traceability, HEIMEL enforcement, receipt read back, three way reversibility and provider switch preservation.</p>
+<p><strong>Claimed:</strong> design conditionally passed. <strong>Documented:</strong> DESIGN.html after three revision rounds, Phase 1 register built (REGISTER.html on disk). <strong>Observed:</strong> no empirical results exist (NONE). <strong>Verified:</strong> design status DESIGN REVIEW PASSED, CONDITIONAL. Instrument NOT QUALIFIED. Protocol NOT FROZEN. The next deliverable is step 2, instrumentation of the dyad.</p>
+
+<h3>Senateburg report v2.1</h3>
+<p><strong>What it is:</strong> the revised strategic consequence analysis of US export restrictions, carrying the Senateburg hypothesis and eleven testable research hypotheses H1 to H11.</p>
+<p><strong>Documented:</strong> PDF on disk, 306,169 bytes, SHA-256 as listed in section 1. <strong>Verified:</strong> mirrored to nsolland/Index at commit ce294f15, read back and confirmed byte identical with the local file. The term Senateburg has no documented external adoption; no causal market effect is documented.</p>
+
+<h3>FFI fiber detection proposal</h3>
+<p><strong>What it is:</strong> a research proposal to FFI on detecting fiber optically guided drones, narrowed to polarimetric optics plus 77 GHz and above radar against an air suspended span at 5 to 50 metres, with nylon fishing line as the decisive decoy control.</p>
+<p><strong>Documented:</strong> PROJECT.html on disk, SHA-256 9ff24474 (prefix). <strong>Observed:</strong> sent 2026-12-22 at 15:00 CET from njaal@reht.dev to firmapost@ffi.no with the project document attached. <strong>Verified:</strong> send confirmed. Reply awaited; no response is recorded.</p>
+
+<h2>5. Products and programmes in other states</h2>
+
+<h3>VALO Capacity</h3>
+<p><strong>What it is:</strong> needs based capacity procurement, selling the ability to cover a business need rather than headcount, paid through the WIN-WIN model as a declining share of documented net value creation.</p>
+<p><strong>Claimed:</strong> product concept defined and mapped against existing components (JustYou, Resource Matching, Intelligence Supply, Dyade, Genesis, TraXin, VALO Distribution). <strong>Documented:</strong> concept recorded in the ventures topic file. <strong>Observed:</strong> nothing built or sold. <strong>Verified:</strong> the product name is provisional (and VALO was removed from external text on 2026-12-18, so an external name decision is outstanding). Implementation, portfolio registration and commercial qualification are NOT done.</p>
+
+<h3>IQE (Intelligence Qualification Engine)</h3>
+<p><strong>What it is:</strong> Framleis's own continuous qualification service, ordered by njål 2026-12-13, in production from 2026-12-15.</p>
+<p><strong>Observed:</strong> OOM killed twice (at 9.3 and 10.3 GiB); its timer was then disabled and the end state verified on njål's order. <strong>Verified:</strong> OUT OF PRODUCTION. Code and evidence are preserved. Its bounded one off value does not qualify permanent operation, under the rule that correct function does not qualify duration.</p>
+
+<h3>DARS (Dutch AI Regulatory Sandbox)</h3>
+<p><strong>What it is:</strong> a possible external qualification arena in the Netherlands, application deadline 31 January 2027.</p>
+<p><strong>Verified:</strong> eligibility verdict delivered against DARS's own pages and Commission Implementing Regulation (EU) 2026/2487 Articles 2 and 3: NOT ELIGIBLE as REHT stands, because the operative texts say in the Union and never EEA. The only route inside the deadline is an EU established authorised representative with a written mandate and guarantor liability, and a selected non EU provider pays a participation fee of unstated size. The Cyprus entity (planned March 2027) does not help this round. <strong>Open:</strong> the route decision is njål's and has not been taken.</p>
+
+<h3>Experiment queue</h3>
+<p><strong>What it is:</strong> the registered mission and experiment queue under the execution goal.</p>
+<p><strong>Observed:</strong> counts unchanged through 2026-12-22, S23 F29 I14 B45 R2, total 113. <strong>Verified:</strong> closed 0 of 82 and 0 of 113. Every remaining item is blocked on a named decision of njål's (NOCA clearance, ES-03 five choices, field capture, ARE-06-R2 coders, TKD recipient plus text, IS-05, JC-01 and HCP-01 people). Registration is not execution; the queue has produced no verified closure.</p>
+
+<h2>6. Named components: what the record supports</h2>
+<table>
+<tr><th>Component</th><th>Record supported state</th></tr>
+<tr><td>Genesis</td><td>Provenance family recorded (Genesis artifacts, genesis-assessment/0.1 registered, not built; provenance label; DFI). Genesis Beta release is among the decisions awaiting njål. No current verified production state is recorded.</td></tr>
+<tr><td>TraXin</td><td>Status per 11 December 2026, pasted by njål: no verified progress since the previous check, main at commit 9a0d514 from 27 November, ten historical cases reconstructed and scored (8 DENY, 2 CONDITIONAL, 0 ACCEPT), all retrospective with outcome leakage, no blind or prospective validation. Actual underwriting dispositions not recorded as live.</td></tr>
+<tr><td>Resource Matching</td><td>A specification and pilot ledger exist in the topic files. The pilot became an administrative workflow against the universal discovery service that was ordered; realised value recorded as zero. No current verified production state.</td></tr>
+<tr><td>Intelligence Supply</td><td>Exists as a named track (REHT Intelligence Supply, AI Factory capacity). An approved capacity email was sent to Ioanna Liatsou on 2026-12-17, reply awaited. No verified delivery state recorded.</td></tr>
+<tr><td>Dyade</td><td>The dyad is the working form between njål and Framleis and a named component in product mappings. Programme registrations there have repeatedly failed to land (Avdekk, AVDEKK-CAI-01). No independent verified state recorded.</td></tr>
+<tr><td>JustYou</td><td>Covers user controlled identity and delegation. A runtime continuity replication on 2026-12-15 reproduced all 2,626 prediction rows on Acer with broker permits, revocation and WORM records checked; the bounded chain works, the production chain is not fully qualified, the signer is a historical test only signer, and no production claims stand.</td></tr>
+<tr><td>VALO Distribution</td><td>Recorded as having already implemented parts of needs driven competence discovery, vendor independent offers and value sharing, per the VALO Capacity mapping. No separate verified state recorded.</td></tr>
+<tr><td>World Commander</td><td>Reported production verified 2026-12-15 and 16 with qualification r2 VERIFIED with limits (minutes and timer slices, same operator verifier). The 2026-12-17 record qualifies this: it works as machine and execution infrastructure, not yet as a functioning autonomous mission engine; verified per hour 0 and autonomous closing not demonstrated in the evening reverification. The stored bearer route works; the credential posted in plaintext in chat is still to be rotated through secure storage.</td></tr>
+</table>
+
+<h2>7. The three sharpest divergences</h2>
+<p><strong>First, the experiment queue.</strong> 113 missions stand registered and the verified closure count is 0 of 82 and 0 of 113. The claim layer (a running execution programme) and the verified layer (no closure) are maximally apart, and every remaining item waits on a named human decision rather than on capacity.</p>
+<p><strong>Second, HEIMEL Open's status plane, at its tested scope.</strong> The principled claim is that missing authorisation can never be replaced by absence of objections, yet AuthDiff demonstrated a deviation in the status plane of the tested surface, HEIMEL Open's permit_status: a fresh signed artifact omitting revoked_at returns LIVE for a permit previously shown REVOKED, and no monotonic revocation registry exists in that surface. The divergence is between the principled claim and this bounded reference surface. It is not demonstrated that the deviation carries through REHT's complete operative chain (authorisation mechanism, Kernel state, Gateway enforcement at consequence, Veritas evidence) to an actual consequence, and it is not classified as a system wide authorisation failure. The flaw's actual spread remains unresolved, because internal GitHub and Dyade evidence was not accessible. Remediation plus Lean verification are outstanding.</p>
+<p><strong>Third, World Commander.</strong> It carries a production verified label with qualification r2 VERIFIED, while the later record from the same operation states verified per hour 0 and autonomous closing not demonstrated. Both statements are in the record; the verified label overstates the observed state, and under the qualification methodology the label must fall to the observed rung.</p>
+
+<p class="small">Compiled 2026-12-22 from MEMORY.md, the memory topic files and on disk verification of the artefacts listed in section 1. Where the record gives no current verified state, this inventory says so rather than filling the gap.</p>
+
+</body>
+</html>

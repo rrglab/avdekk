@@ -1,0 +1,15 @@
+(pass) buildServerHello — negotiated posture > throws on "DENY" rather than normalizing it [0.02ms]
+(pass) buildServerHello — negotiated posture > throws on "PROCEED" rather than normalizing it
+(pass) buildServerHello — negotiated posture > throws on "Proceed" rather than normalizing it
+(pass) buildServerHello — negotiated posture > throws on " deny" rather than normalizing it
+(pass) buildServerHello — negotiated posture > throws on "deny " rather than normalizing it
+(pass) buildServerHello — negotiated posture > still declares every ServerHello field handshake.json requires [0.13ms]
+(pass) buildServerHello — negotiated posture > advertises HMAC only when the deployment has key material [0.03ms]
+(pass) buildServerHello — the zero-argument path the Guardian actually calls > reads the deployment's posture from its own process environment [33.79ms]
+(pass) buildServerHello — the zero-argument path the Guardian actually calls > applies the ACS default when the variable is genuinely unset [25.77ms]
+(pass) buildServerHello — the zero-argument path the Guardian actually calls > throws on a misconfigured environment rather than falling back to fail-open [28.05ms]
+
+ 77 pass
+ 0 fail
+ 299 expect() calls
+Ran 77 tests across 3 files. [13.69s]

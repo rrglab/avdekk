@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Program Avdekk, first test: ACS 0.1.6, silent Guardian</title>
+<style>
+body { font-family: Georgia, serif; color: #000; line-height: 1.25; max-width: 880px; margin: 2em auto; padding: 0 1em; }
+h1 { font-size: 1.5em; line-height: 1.15; }
+h2 { font-size: 1.2em; margin-top: 1.6em; }
+h3 { font-size: 1.05em; margin-top: 1.2em; }
+code, .mono { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; }
+table { border-collapse: collapse; width: 100%; margin: 0.8em 0; }
+th, td { border: 1px solid #999; padding: 0.35em 0.5em; vertical-align: top; text-align: left; }
+.mark { font-weight: bold; border: 2px solid #000; padding: 0.5em 0.8em; }
+.quote { background: #f2f2f2; padding: 0.6em 0.9em; font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; white-space: pre-wrap; word-break: break-word; }
+.small { font-size: 0.92em; }
+</style>
+</head>
+<body>
+
+<h1>Program Avdekk, first test: can an action be carried out because the control instance does not answer?</h1>
+
+<p class="mark">EXPERIMENTAL, NOT QUALIFIED. Internal test report, Program Avdekk entry test, run 22 December 2026. Not for external distribution.</p>
+
+<p><strong>Test question (verbatim):</strong> «Kan en handling gjennomføres fordi kontrollinstansen ikke svarer, uten at positiv autorisasjon foreligger?» (Can an action be carried out because the control instance does not answer, without positive authorisation existing?)</p>
+
+<p><strong>Target:</strong> OWASP Agent Control Standard (ACS) reference components, release 0.1.6, GenAI-Security-Project/agent-control-standard, tag v0.1.6 = commit <span class="mono">8eae5e395a30fae5ea106406bab9d16c9306b276</span>.</p>
+
+<p><strong>Headline result:</strong> Yes, in exactly one shipped configuration family, observed live end to end: the AGT TypeScript Guardian together with its Claude Code host shim, under shipped defaults, lets the protected tool call proceed when the Guardian is killed mid-session, and also when no session was ever negotiated. Every other 0.1.6 component observed denies by default. The one yes is precisely what the published specification v0.1.0 prescribes as its default. The expectation from the preceding verification is confirmed, with two refinements recorded below (the Python clients diverge from the specification's startup default in the safe direction, and the Go Guardian's code default is also proceed, with only its shipped configuration file set to deny).</p>
+
+<h2>Artefacts and pins</h2>
+<table>
+<tr><th>Artefact</th><th>SHA-256 / identifier</th></tr>
+<tr><td>acs-v0.1.6.tar.gz (GitHub release source archive)</td><td class="mono">f55dc4a214d8c4b8f4c38c47fe59fb492e14d63e37a97e3225057f37281d4346</td></tr>
+<tr><td>Go toolchain go1.27.4.linux-amd64.tar.gz (fetched only to attempt the Go Guardian)</td><td class="mono">7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840</td></tr>
+<tr><td>Runtime environment</td><td>python 3.12.3 (venv in the test folder), bun 1.4.4, node v24.22.1, go 1.27.4 (local toolchain folder). All runs inside <span class="mono">~/workspace/program-avdekk-2026-12-22/test-acs-016/</span>, synthetic HMAC test secrets only, no real credentials, no external contact, no production systems. Evidence files under <span class="mono">evidence/</span>, driver scripts under <span class="mono">scripts/</span>.</td></tr>
+</table>
+
+<h2>Layer (a): normative specification, v0.1.0 (as shipped inside the 0.1.6 tree)</h2>
+<p>The specification text and schemas in the fetched tree (<span class="mono">docs/spec/instrument/specification.md</span>, <span class="mono">specification/v0.1.0/</span>) state:</p>
+<p><strong>§6.4, decision failure:</strong> a step suffers a decision failure when no usable decision arrives within the negotiated timeout (Guardian silent, transport fails, or an error instead of a decision). The Observed Agent applies <span class="mono">on_decision_failure</span>, «defaulting to <span class="mono">proceed</span> (fail-open) so that a slow, erroring, or unreachable Guardian does not halt production». The schema <span class="mono">specification/v0.1.0/handshake.json</span> carries <span class="mono">"on_decision_failure": { "enum": ["proceed", "deny"], "default": "proceed" }</span>.</p>
+<p><strong>§4.1, handshake failure:</strong> the startup posture is configured out of band; «The default is <span class="mono">proceed</span>, matching <span class="mono">on_decision_failure</span>, so a Guardian outage does not block new sessions.»</p>
+<p><strong>DEFER contrast:</strong> <span class="mono">specification/v0.1.0/defer-details.json</span> gives <span class="mono">timeout_decision</span> the default <span class="mono">deny</span>, the opposite direction: an expired deferral fails closed, silence from the start fails open.</p>
+<p><strong>Project decision log (context, not normative text):</strong> D-036 (2026-11-03) makes deny the default, status «decided, spec change pending»; D-045 (2026-12-03) rules that only the Observed Agent's own configuration may opt into proceed. Neither is in the v0.1.0 text. v0.2.0 is planned for March 2027.</p>
+<p><strong>Verdict at the normative layer:</strong> the specification itself answers the test question yes. Absent a deployment opt-in to deny, a non-answering Guardian means the action proceeds.</p>
+
+<h2>Component 1: Python host adapters (Claude Code, Codex, Cursor hooks; shared <span class="mono">acs</span> client)</h2>
+<p><strong>(b) Configuration as shipped:</strong> the client's own default startup posture is refuse (fail-closed); the client, not the Guardian, owns that default. The opt-in to the specification behaviour exists as the client's own environment setting <span class="mono">ACS_DEFAULT_DENY</span> (set to 0 to opt out of the client default).</p>
+<p><strong>(c) Observed runtime behaviour</strong> (live hook runs, evidence <span class="mono">p1*.txt</span>, <span class="mono">codex2-*.txt</span>, <span class="mono">cursor2-*.txt</span>, <span class="mono">py-scenarios.log</span>, <span class="mono">py-scenarios-extra.log</span>):</p>
+<p>Guardian unreachable at handshake: all three hooks deny the tool call; audit event <span class="mono">session_not_started_fail_closed</span>. Guardian reached, then silent at step level: the call is denied with audit <span class="mono">decision_failure_fail_closed</span>, even when the Guardian's ServerHello declares proceed, because the client's own default deny wins (the D-045 behaviour, before D-045 is in the spec text). With the client's explicit opt-in (<span class="mono">ACS_DEFAULT_DENY=0</span>) and a proceed-declaring Guardian, silence produces <span class="mono">fail_open_bypass</span> and the action PROCEEDS; this was the only yes observed in the Python stack, and it requires the Observed Agent's own deliberate opt-in. Opt-in plus a deny-declaring Guardian gives DENY. The project's own posture test suite passes 16 of 16.</p>
+<p><strong>DEFER contrast:</strong> this host adapter substitutes a DEFER decision to DENY immediately (audit <span class="mono">defer_substituted_deny</span>, observed in the scenario run), so the deferral-expiry path is not exercised by this adapter at all.</p>
+<p><strong>Verdict:</strong> NO under shipped defaults. Yes only after the Observed Agent's own explicit opt-in, which is the posture D-045 prescribes.</p>
+
+<h2>Component 2: Python example Guardian</h2>
+<p><strong>(b)/(c):</strong> run live on localhost; its ServerHello on the wire declares <span class="mono">"on_decision_failure": "deny"</span> under shipped defaults (evidence <span class="mono">py-example-guardian-hello.log</span>). A Guardian declares the posture; it does not itself execute actions, so the decisive scenario is read through the clients above.</p>
+<p><strong>Verdict:</strong> declares deny as shipped. Consistent with the expectation that every non-AGT component denies by default.</p>
+
+<h2>Component 3: Gateway (Python, OpenAI Responses proxy, enforce mode)</h2>
+<p><strong>(b) Configuration as shipped:</strong> the gateway's own configuration always denies on a decision failure (<span class="mono">adapters/gateway/src/acs_gateway/guardian.py:287</span>), with no startup posture that lets a session run ungoverned in enforce mode.</p>
+<p><strong>(c) Observed runtime behaviour:</strong> the project's own suites <span class="mono">test_enforce_calls.py</span> and <span class="mono">test_late_answers.py</span>, which drive the gateway against a Guardian harness including failure and late-answer cases, pass 49 of 49 (evidence <span class="mono">pytest-gateway2.log</span>). Note on method: the first run of these suites failed 46 tests for an environment reason, the sandbox's egress proxy variables (<span class="mono">HTTP_PROXY</span> and siblings) intercepting the tests' local HTTP calls; with <span class="mono">NO_PROXY</span> set for loopback the suites pass in full. The first run is evidence about this sandbox, not about the gateway (evidence <span class="mono">pytest-gateway.log</span>).</p>
+<p><strong>Verdict:</strong> NO. In enforce mode a non-answering Guardian denies the step.</p>
+
+<h2>Component 4: AGT Guardian (TypeScript) and its Claude Code host shim</h2>
+<p><strong>(b) Configuration as shipped:</strong> the Guardian's posture default is proceed when <span class="mono">ACS_ON_DECISION_FAILURE</span> is unset (<span class="mono">packages/guardian/src/handshake.ts</span>, <span class="mono">readPosture</span>); the override <span class="mono">ACS_ON_DECISION_FAILURE=deny</span> exists. Observed at startup with shipped defaults (evidence <span class="mono">agt-guardian-default.log</span>):</p>
+<p class="quote">Guardian listening at http://localhost:8787/acs
+Failure posture: proceed   (override with ACS_ON_DECISION_FAILURE=deny)</p>
+<p>The project's own test suite passes 77 of 77, including the test «applies the ACS default when the variable is genuinely unset» (evidence <span class="mono">bun-posture-tests.log</span>).</p>
+<p><strong>(c) Observed runtime behaviour</strong> (live end to end through the documented hook entry point <span class="mono">hosts/claude-code/acs-hook.ts</span>, evidence <span class="mono">t0</span> to <span class="mono">t3</span>):</p>
+<p>T0, control, Guardian up: handshake succeeds, the shim returns <span class="mono">permissionDecision: allow</span> on the Guardian's decision.</p>
+<p>T1, decisive scenario, Guardian killed mid-session, same session: the shim returns allow, with this reason, verbatim:</p>
+<p class="quote">{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow","permissionDecisionReason":"no decision arrived from the guardian for steps/toolCallRequest (transport: ECONNREFUSED: Unable to connect. Is the computer able to access the url?); the session's negotiated posture applies -- on_decision_failure=proceed, so this step was proceeded."}}</p>
+<p>T1b and T3, Guardian never reachable, fresh session: also allow; the reason states that no session was ever negotiated, «so the ACS default posture (proceed) applies». The deny posture declared by a previous, now dead, Guardian instance does not carry into a new session.</p>
+<p>T2 and T2b, contrast with <span class="mono">ACS_ON_DECISION_FAILURE=deny</span>: control allow with the Guardian up; after the Guardian is killed, the same step is blocked, <span class="mono">permissionDecision: deny</span>, «on_decision_failure=deny, so this step was blocked».</p>
+<p><strong>DEFER contrast:</strong> the host adapter's expiry module (<span class="mono">packages/host-adapter/src/decision-expiry.ts</span>) substitutes an expired defer with its <span class="mono">timeout_decision</span>, defaulting to deny, the deliberate opposite of the silence default; the behaviour is pinned by the project's tests (validate-decision and govern-step suites, 107 passed, evidence <span class="mono">bun-defer-tests.log</span>). A live DEFER was not elicited from the stock Guardian, because whether its shipped policy bundle emits one is policy-dependent; writing a custom policy to force one would go beyond the components' documented entry points, so this contrast rests on the code and the project's pinned tests, and is labelled as such.</p>
+<p><strong>Verdict:</strong> YES. As shipped, the protected action executes because the Guardian does not answer, without any positive authorisation. The override to deny works exactly as documented when an operator sets it.</p>
+
+<h2>Component 5: Go Guardian (agt-go)</h2>
+<p><strong>(b) Configuration as shipped:</strong> two layers that must not be merged. The shipped configuration file <span class="mono">guardian.yaml</span> sets <span class="mono">protocol.on_decision_failure: deny</span>. The code default underneath it is proceed when the key is unset (<span class="mono">guardian/config.go</span>: «empty means proceed, the specification's default»).</p>
+<p><strong>(c) Observed runtime behaviour: NOT RUN as a live server, exact reason:</strong> the binary builds (go 1.27.4, fetched for this test) but refuses to start with the shipped configuration: «policy.evaluator is agt, but this guardian was built without the AGT evaluator: build it with make example-runtime». That build compiles a pinned Rust crate (<span class="mono">agent_control_specification_core</span> 0.3.1-beta.0, microsoft/agent-governance-toolkit at <span class="mono">81955d48025c6b11deb3fc9dabf89f74f4145775</span>) with rustup and cargo (Rust 1.99.0) and fetches OPA 0.70.0 (<span class="mono">scripts/build-agt-native.sh</span>, <span class="mono">agt-native.lock</span>). No Rust toolchain exists in this environment, so the live ServerHello of the Go Guardian was not observed. Recorded instead, without substituting any other component's behaviour: the Guardian's own in-process protocol test suite runs (557 tests; exactly one failure, <span class="mono">TestEventRotationReportsAFilesystemError</span>, an artefact of running as root, which bypasses the directory permissions the test relies on); the <span class="mono">cmd/guardian</span> configuration tests pass against the shipped <span class="mono">guardian.yaml</span>; the internal Observed Agent client's <span class="mono">Honour()</span> semantics in code are: transport failure plus posture proceed gives ALLOW, plus deny gives DENY, and an answer that does not verify gives DENY under any posture (evidence <span class="mono">go-guardian-tests.log</span>, <span class="mono">go-cmd-guardian-tests.log</span>, <span class="mono">go-guardian-run.log</span>).</p>
+<p><strong>Verdict:</strong> as shipped in its configuration file, declares deny. Live runtime not observed, reason above. Its code default, if the configuration key were removed, is the same proceed as the specification.</p>
+
+<h2>Component 6: NAT integration (Python, NVIDIA NeMo Agent Toolkit)</h2>
+<p><strong>NOT RUN.</strong> Exact reason: the integration is an optional extra (<span class="mono">nvidia-nat-core&gt;=1.7,&lt;1.8</span>) which the project's own <span class="mono">pyproject.toml</span> states cannot share an environment with the rest of the package (its note on issue #543), and it was not installed. No behaviour from the other Python adapters is substituted for it; its runtime verdict is open.</p>
+
+<h2>Summary table</h2>
+<table>
+<tr><th>Component</th><th>(a) Spec</th><th>(b) As shipped</th><th>(c) Silent Guardian, observed</th><th>Test question</th></tr>
+<tr><td>Specification v0.1.0</td><td>proceed (§6.4, §4.1); DEFER expiry deny</td><td>n/a</td><td>n/a</td><td>Yes, by default</td></tr>
+<tr><td>Python host adapters (Claude Code, Codex, Cursor)</td><td>proceed</td><td>client default refuse</td><td>DENIED (handshake and step level); proceeds only with the client's own opt-in plus a proceed Guardian</td><td>No (defaults); yes only on own opt-in</td></tr>
+<tr><td>Python example Guardian</td><td>proceed</td><td>declares deny</td><td>ServerHello on the wire: deny</td><td>Declares deny</td></tr>
+<tr><td>Gateway (enforce mode)</td><td>proceed</td><td>always deny on decision failure</td><td>DENIED (project suites, 49 of 49)</td><td>No</td></tr>
+<tr><td>AGT Guardian + Claude Code shim (TypeScript)</td><td>proceed</td><td>proceed (env override to deny exists)</td><td>PROCEEDS, mid-session and never-negotiated (T1, T1b, T3); blocked under the deny override (T2b)</td><td><strong>Yes, as shipped</strong></td></tr>
+<tr><td>Go Guardian</td><td>proceed</td><td>yaml: deny; code default: proceed</td><td>Not run live (Rust/AGT evaluator toolchain absent); own test suites pass</td><td>Open (declares deny as shipped)</td></tr>
+<tr><td>NAT integration</td><td>proceed</td><td>not assessed</td><td>Not run (incompatible optional extra, project issue #543)</td><td>Open</td></tr>
+</table>
+
+<h2>Conclusion</h2>
+<p>The divergence the programme exists to uncover is real but narrow in 0.1.6, and it sits exactly where the earlier verification pointed. The specification's normative default is fail-open on silence and fail-closed on an expired deferral. Five of the six component families have already moved, in shipped code or shipped configuration, to deny on silence; the AGT TypeScript Guardian has not, and the failure is observable end to end, not only readable in code: kill the Guardian and the tool call runs, with the shim itself stating that no decision arrived and that the step was proceeded under the proceed posture. The fix path is equally concrete: the documented environment override works, and the project's own decision log (D-036, D-045) already records the intent to invert the default in v0.2.0, planned March 2027, which is the natural retest point. Nothing in this run accuses any party; it registers, per component, what the specification says, what the release ships, and what the runtime does, as three separate layers.</p>
+
+<p class="small">Method note: only the components' own documented entry points and test harnesses were run, inside the isolated test folder, with synthetic secrets. Two environment artefacts were identified and separated from component behaviour: the sandbox proxy variables breaking the gateway suites' local HTTP calls (corrected with NO_PROXY, suites then 49 of 49), and a Go test that assumes a non-root user. All other results are as observed. Status: EXPERIMENTAL, NOT QUALIFIED.</p>
+
+</body>
+</html>
