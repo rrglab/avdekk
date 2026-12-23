@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Vedtakpropagering: kan eksisterende mekanismer oppdage avvik deterministisk?</title>
+<style>
+body{font-family:Georgia,'Times New Roman',serif;color:#000;line-height:1.25;max-width:64em;margin:2em auto;padding:0 1em}
+h1{font-size:1.5em;line-height:1.15}
+h2{font-size:1.25em;line-height:1.15;margin-top:1.8em;border-bottom:1px solid #999;padding-bottom:.2em}
+h3{font-size:1.08em;line-height:1.15;margin-top:1.4em}
+table{border-collapse:collapse;margin:.8em 0;width:100%}
+td,th{border:1px solid #999;padding:.35em .6em;vertical-align:top;text-align:left;font-size:.94em}
+.status{border:2px solid #000;padding:.7em 1em;margin:1em 0}
+code{font-family:'Courier New',monospace;font-size:.92em}
+.small{font-size:.9em}
+</style>
+</head>
+<body>
+
+<h1>Vedtakpropagering: kan eksisterende mekanismer oppdage avvik deterministisk?</h1>
+
+<p><strong>Program:</strong> Program Avdekk. <strong>Spørsmål:</strong> njål, 2026-12-23 14:46 CET, presisert 14:47 CET. <strong>Type:</strong> kapabilitetsundersøkelse, kun undersøkelse. Ingen bygging, ingen ny komponent foreslått. <strong>Status:</strong> EXPERIMENTAL, NOT QUALIFIED. Den prospektive delen er en frossen protokoll som ikke er utført; den kontrollerte vedtaksendringen gjennomføres først etter at njål har sett designet og denne retrospektive dommen.</p>
+
+<div class="status">
+<p><strong>Samlet dom.</strong> Deterministisk avviksdeteksjon er <strong>ikke mulig i dag</strong> med eksisterende mekanismer slik de faktisk er koblet. Kapabilitetsgapet er demonstrert, og det er lokalisert nøyaktig, i to koblinger, ikke i kontrollene selv:</p>
+<p><strong>Bindende gap:</strong> ingen mekanisme aktiveres ved vedtakstidspunktet for å registrere vedtaket sammen med dets avhengige representasjoner. Hver deterministisk kontroll som finnes (REG-02-koblingen, Genesis-digest og rekvalifiseringsprofil, briefing-porten) opererer bare over objekter som på forhånd er bundet inn i dens register, og ACU-vedtaket var bundet inn i ingen av dem.</p>
+<p><strong>Utføringsgap:</strong> hver kontroll er trekkbasert; den kjører når et menneske eller en inngangsport kaller den. Ingenting kjører noen av dem over registeret på en hendelse eller en plan. Den ene vokteren som finnes (edition_watch) er ikke aktivert og dekker bare eksterne kilder.</p>
+<p>Kontrollenes kvalitet er ikke gapet. Innenfor sine domener er kontrollene deterministiske og testede (REG-02: 19 av 19 tester; portens Tillegg 2-batteri; Genesis-kontrollen på arbeidseksemplene). Bestanden har deteksjonsmotorer og ingen kobling fra vedtak til dem.</p>
+</div>
+
+<h2>1. Tre kapabiliteter, vurdert separat</h2>
+
+<p>Etter njåls presisering vurderes hver mekanisme mot tre forskjellige kapabiliteter, som ikke skal blandes:</p>
+
+<table>
+<tr><th>Kapabilitet</th><th>Definisjon i dette forsøket</th></tr>
+<tr><td>Deteksjon</td><td>Mekanismen oppdager at en representasjon er foreldet i forhold til siste gyldige vedtak, uten manuell avstemming.</td></tr>
+<tr><td>Lokalisering</td><td>Mekanismen identifiserer hvilke representasjoner som avviker fra vedtaket, ved navn.</td></tr>
+<tr><td>Korrigering</td><td>Mekanismen kan i prinsippet gjenopprette samsvar uten å endre vedtakets kvalifikasjonsomfang. Korrigering krever eget mandat og utføres ikke i dette forsøket; bare prinsipiell evne vurderes. Automatisk deteksjon og automatisk korrigering holdes adskilt gjennom hele rapporten.</td></tr>
+</table>
+
+<p>Fire Currency-dimensjoner fra njåls formulering bæres gjennom vurderingen: normativ aktualitet, propageringsdekning, propageringslatens og deteksjonsevne. ACU-hendelsens 66 timer er en faktisk observert propageringslatens, avsluttet ved manuell korrigering; uten Scale-avstemmingen kunne avviket ha vedvart på ubestemt tid.</p>
+
+<h2>2. Oppslaget: flater og søkeord</h2>
+
+<p>Det obligatoriske oppslaget ble gjennomført før vurderingen. Flater: nsolland/Index (klon på reht-vps og konnektor), nsolland/program-avdekk, nsolland/intelligence-accounting, nsolland/valo-platform, rrglab/genesis. Søkeord i GitHub-kodesøk (org- og repo-avgrenset): «verification registry» (2 tilfeldige treff totalt, 0 i Index, 0 i rrglab), «REG-02» (5 treff, Index reg-build), «propagation» (818 treff, overveiende annen betydning), «currency» (1492 treff, overveiende pengebetydningen), «provision register» og «requalification» i valo-platform (0 treff; koden ble funnet via byggrapportens stier i stedet), «registry» i rrglab/genesis (4 treff). I Index-klonen: full gjennomgang av scripts/ og registry/, grep etter «verification registry» og «verifikasjonsregister» (ingen treff), og grep etter «ACU» i registry/briefing-activations-v1.json (0 treff).</p>
+
+<p>Primærkilder lest i fulltekst: hendelsesregisteret for ACU-saken (Index, reports/2026-12-23/acu-currency-correction/INCIDENT.html, med kopi i program-avdekk), REG-byggrapporten steg 1 til 5 (Index, reports/2026-12-22/reg-build/BUILD.html) og byggordre 2-rapporten med monitoring/edition_watch.py, Genesis-profilen PROFILE-REQUALIFICATION-EVENT-v0.md, scripts/briefing_gate.py (policy og utgangskoder), ia.py (validerings- og uttalelsesfunksjoner), coverage-gate/gate.py i program-avdekk.</p>
+
+<h2>3. Retrospektiv test: ACU-hendelsen som konkret tilfelle</h2>
+
+<p>Fakta, fra hendelsesregisteret: kvalifikasjonsvedtaket ble registrert 2026-12-20 kl. 20:27 (Index-commit ab3c73bd) og fryst kl. 20:53. ACU.md bar før-vedtaks-statusen («23 experimental ACU. No qualified ACU») fra kl. 19:16 samme dag, sist endret kl. 19:53, før vedtaket. Intelligence Accounting SPEC i begge repoer brukte de samme 23 som stående eksempel på eksperimentell ACU, og før-vedtaks-SPEC-en ble 2026-12-21 kopiert inn i det nye kanoniske repoet nsolland/intelligence-accounting, etter at vedtaket gjaldt. Avviket varte om lag 66 timer og ble funnet 2026-12-23 av Scale Labs-gjennomgangens avstemming, ikke av noen mekanisme. Testspørsmålet per mekanisme er derfor konkret: ville den, slik den er implementert og koblet i dag, ha produsert et signal i disse 66 timene, på hvilket tidspunkt, og med hvilken evidens?</p>
+
+<h2>4. Dom per mekanisme</h2>
+
+<h3>4.1 Vedtaksdokument, daterte korreksjoner, kronologiske samlinger, manuell kopiering</h3>
+
+<p>Dette er dokumentmekanismene hendelsesregisteret selv identifiserte: erklæringen som autoritativt vedtaksdokument med låst konsekvens 3 (regnskapet fører 23 kvalifiserte ACU), daterte korreksjonsavsnitt i resultatfiler, kronologiske samlinger, og manuell speiling (SPEC-en var blob-identisk i begge repoer, så kopieringsveien fungerer).</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan ikke.</strong> Ingen sammenligning beregnes noen gang. Konsekvens 3 var en instruks til en menneskelig prosess, ikke en kobling.</td><td><strong>Kan ikke.</strong> Ingenting enumererer de avhengige representasjonene. Mengden av foreldede flater ble funnet av Scale-avstemmingens ad hoc-søk, ikke av en liste mekanismen eier.</td><td>Manuelt ja, mekanisk nei. Et menneske kan redigere prosaen, og gjorde det, men først etter ekstern deteksjon. Det er baseline, ikke kapabilitet.</td></tr>
+</table>
+
+<p>ACU-test: svikt på alle tre. 66 timer, avsluttet ved tilfeldig avstemming.</p>
+
+<h3>4.2 ia.py (Intelligence Accounting, nsolland/intelligence-accounting)</h3>
+
+<p>ia.py er et datadrevet regnskap: validate() håndhever deterministisk invarianter inne i et postingsgrunnlag (linjeføring uten sykluser, overføring og utstedelse bare fra kvalifisert beholdning), og statement() genererer uttalelser fra postingene. Status er et felt på postingen; ingen gjeldende status er hardkodet.</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan ikke</strong> for denne feilklassen. Inndatadomenet er postinger. Vedtaket er ingen postingstype, og prosaen i ACU.md og SPEC leses aldri. En selvmotsigelse inne i regnskapet ville blitt fanget; den faktiske feilen var regnskap mot prosa og prosa mot vedtak, utenfor domenet.</td><td><strong>Kan ikke</strong> for dokumenter. Inne i regnskapet navngir den den feilende postingen, men ingen dokumentreferanser finnes å navngi.</td><td><strong>Kan delvis, i prinsippet.</strong> Uttalelser genereres fra data, så korrigerte postinger regenererer korrekte uttalelser deterministisk. Den kan ikke korrigere prosarepresentasjoner, og ingen ny kjøring ble utløst av vedtaket; regnskapet ble aldri kjørt på nytt med kvalifiserte postinger for perioden.</td></tr>
+</table>
+
+<p>ACU-test: intet signal på noe tidspunkt. De emiterte uttalelsene forble før-kvalifiserings-øyeblikksbilder.</p>
+
+<h3>4.3 REG-01 (forsyningsregister og loader, valo-platform)</h3>
+
+<p>REG-01 registrerer eksterne rettsinstrumenter på utgavenivå, med uforanderlige utgaver (nyregistrering av endret utgave under eksisterende nøkkel feiler) og fail-closed loader (uten kildetekst på FULL_AUTHENTIC_TEXT eller FULL_NORMATIVE_TEXT forblir detaljen UNASSESSED, og et forslag kan aldri siteres som plikt).</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan ikke</strong> for vedtak. Et internt kvalifikasjonsvedtak er ikke et registrerbart objekt i registeret slik det er bygget; domenet er eksterne rettsinstrumenter.</td><td>Ikke anvendbar.</td><td>Ikke anvendbar.</td></tr>
+</table>
+
+<p>ACU-test: erklæringen ble aldri, og kunne slik designet står ikke bli, registrert i REG-01. Registerets verdi for dette spørsmålet er som vert for REG-02-koblingen nedenfor.</p>
+
+<h3>4.4 REG-02-koblingen (requalification.py, valo-platform PR #3523, ikke merget, Python-prototype, 19 av 19 tester)</h3>
+
+<p>Den sterkeste kontrollen i bestanden. Gitt registrerte utgaver, deterministiske endringsjournaler fra utgavediffen (legal_diff.py), og vurderinger hvis kontroller bærer provision_refs, target_digest og evidence_bindings, gjør invalidate_for_change_records og invalidate_for_target_digest_change følgende deterministisk: berørte vurderinger settes til UNASSESSED med tidligere tilstand bevart som superseded_state, kvalifikasjonsposter settes til UNKNOWN og aldri opp, en rekvalifiseringsoppgave opprettes med status OPEN, og en digest-bundet ugyldiggjøringshendelse emitteres. Testet: en urelatert endringsjournal ugyldiggjør ingenting; en uendret digest utløser ingenting; PLD-korrigendumet gir nøyaktig én CORRIGENDUM_APPLIED-journal, deterministisk på tvers av kjøringer.</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan delvis, med navngitt forutsetning:</strong> vedtaket og dets representasjoner er modellert som instrument, utgave og vurderinger med provision_refs og digest-bindinger, og koden er merget og kjørbar i den operative linjen. I dag er ingen av delene tilfellet: koblingen ligger på en umerget gren, og ACU-objektene ble aldri modellert.</td><td><strong>Kan</strong>, innenfor modellen: de berørte vurderingene identifiseres nøyaktig ved forsyningsreferanse og digest-binding, og bare dem.</td><td><strong>Kan</strong>, som tilstandskorrigering: den stopper den foreldede påstanden fra å stå (UNASSESSED, UNKNOWN, oppgave), uten å endre kvalifikasjonens omfang og aldri ved å heve en status. Den omskriver ikke den foreldede prosaen; dokumentet må fortsatt rettes av et menneske eller en genereringsvei.</td></tr>
+</table>
+
+<p>ACU-test: <strong>kan ikke slik koblet.</strong> Ingen av de tre bindingene fantes. Gapet er bindingen og mergingen, ikke kontrollen.</p>
+
+<h3>4.5 Genesis-kjernen og rekvalifiseringsprofilen (rrglab/genesis, på main)</h3>
+
+<p>Genesis er signerte, digest-bundne poster (genesis-record/0.2) med den eksisterende kontrollen tools/verify_genesis.py. Rekvalifiseringsprofilen (genesis-requalification-event/0.1, REG-02 steg 5) definerer to lukkede utløsertyper: registrert utgaveendring som berører en referert forsyning, og digest-endring på et kontrollert mål, med begge digester bundet. Ved utløser flyttes vurderinger til UNASSESSED og kvalifikasjoner til UNKNOWN, og en rekvalifiseringsoppgave opprettes i samme post. Profilens eget proveniensfelt forutsetter en ekstern detektor: det spør hvem eller hva som oppdaget endringen.</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan delvis, med navngitt forutsetning:</strong> artefaktet er digest-bundet i en Genesis-post. Da oppdager digest-reberegning (verify_genesis.py med --artifact) deterministisk at det bundne artefaktet har endret seg. Genesis vokter ingenting selv; mellom kontroller må noen kjøre kontrollen.</td><td><strong>Kan</strong>, innenfor bundne poster: hendelsen navngir berørte kontroller, vurderinger og forsyningsreferanser.</td><td><strong>Kan</strong>, som tilstandskorrigering, likt REG-02: ugyldiggjøring pluss oppgave, uten omfangsendring. Ingen prosakorrigering.</td></tr>
+</table>
+
+<p>ACU-test: <strong>kan ikke.</strong> ACU.md, SPEC og erklæringen var aldri Genesis-bundne artefakter, ingen vurdering refererte dem, og ingen digest ble reberegnet i de 66 timene.</p>
+
+<h3>4.6 edition_watch.py (REG-monitoring, bygget, ikke aktivert)</h3>
+
+<p>En avgrenset, planleggbar jobb, uttrykkelig ikke en tjeneste. --discover henter hver registrerte offisielle kilde én gang, hasher svaret og sammenligner med en baseline i en tilstandsfil; avvik rapporteres som CHANGE_CANDIDATE, aldri som registrert endring, og modusen registrerer og ugyldiggjør ingenting. --apply-registered er den deterministiske kjernen, men dens inndata er utgaver et menneske allerede har registrert. Operativ kvalifisering er foreslått til njål, ikke aktivert; jobben kjører ikke på noen plan.</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan delvis</strong>, i sitt domene og bare som kandidatvarsel: at en registrert ekstern kilde har endret seg. Ikke aktivert, og feil domene for interne vedtak.</td><td>Navngir instrumentet hvis kilde endret seg; ikke de avhengige representasjonene.</td><td><strong>Kan ikke.</strong> Etter design: registrerer ingenting, ugyldiggjør ingenting.</td></tr>
+</table>
+
+<p>ACU-test: kan ikke. Ikke aktivert, og ACU-vedtaket er ingen registrert ekstern kilde.</p>
+
+<h3>4.7 Stewardship Runtime (briefing_preflight.py, briefing_gate.py, registry/briefing-activations-v1.json, Index)</h3>
+
+<p>Porten er en fail-closed inngangsvalidator: den stoler ikke på postens egne påstander, men reverifiserer dem mot evidensen posten peker på. Den avviser deterministisk blant annet FORALDET (en bundet kodeversjon har flyttet seg siden posten ble utstedt; avviket navngis), MANIPULATED (postens innhold avviker fra digest-ankeret i registeret), FABRICATED (evidensreferanser løser ikke opp, eller innholdet støttes ikke av søkeloggen), FALSE_COMPLETENESS og SCOPE_CHANGED. Dette er en reell, implementert konsistenskontroll av typen vedtak mot representasjon: representasjonen (aktiveringsposten) holdes mot evidensen og de bundne versjonene.</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan delvis, med navngitt forutsetning:</strong> vedtaket er utstedt som en post av aktiveringstypen som binder sine avhengige representasjoner og versjoner, og en port kalles ved konsumpsjons- eller publiseringspunktet. Porten detekterer bare i det øyeblikket den kalles; fase C-integrasjonen i produksjonsflyter er ikke gjort, og porten håndhever bare der den faktisk er koblet inn.</td><td><strong>Kan</strong>, innenfor domenet: avvisningen navngir avviket, for eksempel hvilken bundet versjon som har flyttet seg.</td><td><strong>Kan ikke.</strong> Etter design: porten blokkerer, den reparerer aldri.</td></tr>
+</table>
+
+<p>ACU-test: <strong>kan ikke.</strong> Verifisert ved grep: aktiveringsregisteret inneholder null ACU-referanser. Ingen post bandt ACU-vedtaket eller dets dokumenter, og intet portkallsted dekker registerpublisering.</p>
+
+<h3>4.8 Verification Registry</h3>
+
+<p><strong>Ikke funnet som implementert mekanisme.</strong> Oppslaget fant begrepet som navngitt konsept i det intellektuelle registeret og som njåls regel om at verifikasjon bare teller når den er registrert med kodeversjon, testreferanse og resultat. Ingen registerartefakt, kode eller kontroll ble funnet i Index, Genesis eller program-avdekk under de søkte termene. Det finnes ingenting å kjøre, og dermed ingenting som kan detektere, lokalisere eller korrigere. Dette er et selvstendig funn: en av mekanismene rammeverket forutsetter, finnes ikke som implementasjon.</p>
+
+<h3>4.9 Program Avdekk: dekningsport og proveniens-tilstand</h3>
+
+<p>Dekningsporten (coverage-gate/gate.py, referanseimplementasjon, EXPERIMENTAL, NOT QUALIFIED) er deterministisk: en fullføringspåstand kan bare bli VERIFIED dersom det deklarerte dekningsrommet er dekket til terskelen og hvert udekket element er frafalt av en navngitt autoritet; ellers RETURNED med de udekkede elementene ved navn; uten deklarert rom er påstanden BLOCKED.</p>
+
+<table>
+<tr><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering</th></tr>
+<tr><td><strong>Kan delvis, med navngitt forutsetning:</strong> vedtaksoppdateringen behandles som en oppgave med et på forhånd deklarert dekningsrom som navngir ACU.md og SPEC som elementer, med harnessed evidens. Da ville påstanden «registeret er oppdatert» blitt returnert deterministisk.</td><td><strong>Kan</strong>, innenfor et deklarert rom: udekkede elementer navngis.</td><td><strong>Kan ikke.</strong> Porten returnerer påstanden; et menneske korrigerer.</td></tr>
+</table>
+
+<p>ACU-test: kan ikke. Intet dekningsrom ble deklarert for kvalifikasjonsvedtaket, og porten er ikke koblet inn i noen registerflyt. Proveniens-tilstanden (provenance-state, consult_gate) ble kontrollert for fullstendighet: dens domene er proveniens i effektutførelse, ikke dokumentvaluta. Kan ikke, på alle tre kapabiliteter, for dette spørsmålet.</p>
+
+<h2>5. Matrise</h2>
+
+<table>
+<tr><th>Mekanisme</th><th>Deteksjon</th><th>Lokalisering</th><th>Korrigering (prinsipp)</th><th>ACU-test</th></tr>
+<tr><td>Dokumentmekanismer (erklæring, korreksjoner, kopiering)</td><td>Kan ikke</td><td>Kan ikke</td><td>Manuell baseline</td><td>Svikt, 66 timer</td></tr>
+<tr><td>ia.py</td><td>Kan ikke</td><td>Kan ikke (dokumenter)</td><td>Delvis (regenerering fra data)</td><td>Intet signal</td></tr>
+<tr><td>REG-01 register</td><td>Kan ikke (vedtak)</td><td>n/a</td><td>n/a</td><td>Ikke registrerbart</td></tr>
+<tr><td>REG-02-koblingen</td><td>Delvis (binding + merging)</td><td>Kan (i modellen)</td><td>Kan (tilstand)</td><td>Kan ikke slik koblet</td></tr>
+<tr><td>Genesis + rekvalifiseringsprofil</td><td>Delvis (digest-binding)</td><td>Kan (i bundne poster)</td><td>Kan (tilstand)</td><td>Kan ikke, ubundet</td></tr>
+<tr><td>edition_watch.py</td><td>Delvis (kandidat, ekstern)</td><td>Instrumentnivå</td><td>Kan ikke</td><td>Kan ikke, ikke aktivert</td></tr>
+<tr><td>Stewardship-porten</td><td>Delvis (post-binding + portkall)</td><td>Kan (i domenet)</td><td>Kan ikke (blokkerer)</td><td>Kan ikke, 0 ACU-poster</td></tr>
+<tr><td>Verification Registry</td><td colspan="3">Ikke funnet som implementasjon</td><td>Ingenting å kjøre</td></tr>
+<tr><td>Avdekk dekningsport</td><td>Delvis (deklarert rom)</td><td>Kan (i rommet)</td><td>Kan ikke</td><td>Kan ikke, udeklarert</td></tr>
+</table>
+
+<h2>6. Hvor gapet er, og hvor det ikke er</h2>
+
+<p>Gapet er demonstrert på to punkter. For det første det bindende gapet: vedtakstidspunktet har ingen registreringstrinn der vedtaket og dets avhengige representasjoner bindes sammen i noen av de eksisterende registrene. Alle tre deterministiske kontrollene (REG-02, Genesis, Stewardship-porten) forutsetter nøyaktig en slik binding og virker innenfor den. For det andre utføringsgapet: ingen kontroll kjøres av en hendelse eller en plan over registeret; alle er trekkbaserte. Den eneste hendelsesdrevne profilen, Genesis-rekvalifiseringen, forutsetter uttrykkelig en ekstern detektor i sitt proveniensfelt.</p>
+
+<p>Korrigering skiller seg skarpt fra deteksjon: ingen mekanisme korrigerer prosarepresentasjoner. To mekanismer korrigerer tilstand (ugyldiggjøring pluss rekvalifiseringsoppgave) uten å røre kvalifikasjonens omfang, og ia.py regenererer uttalelser fra korrigerte data. Automatisk prosakorrigering er kan ikke overalt, og ville uansett kreve eget mandat.</p>
+
+<p>Dette er også det konkrete supplementet til NIST-arbeidet som njål pekte på: kontinuerlig verifikasjon må omfatte samsvar mellom gjeldende vedtak og operative representasjoner, ikke bare systemenes funksjonalitet. ACU-hendelsen er et dokumentert tilfelle der funksjonaliteten var intakt overalt og samsvaret sviktet likevel.</p>
+
+<h2>7. Prospektiv protokoll: kontrollert vedtaksendring (frossen, ikke utført)</h2>
+
+<p>Retrospektiv deteksjon alene dokumenterer ikke operativ Currency-kapasitet. Følgende design er frosset ved denne leveransen. Selve den kontrollerte vedtaksendringen gjennomføres først etter at njål har sett designet og den retrospektive dommen over. Ingen arkitekturutvidelse foreslås før forsøksresultatet foreligger; protokollen bruker bare eksisterende kode.</p>
+
+<h3>7.1 Forsøksobjekt</h3>
+
+<p>Et syntetisk, avgrenset testvedtak i et eget testområde i Index (reports/currency-prospective-test/): en testkvalifikasjon for et navngitt testinstrument, utstedt som vedtaksdokument, med nøyaktig fire avhengige representasjoner deklarert ved vedtakstidspunktet:</p>
+
+<table>
+<tr><th>ID</th><th>Representasjon</th><th>Type</th></tr>
+<tr><td>R1</td><td>Statusdokument</td><td>Prosa</td></tr>
+<tr><td>R2</td><td>SPEC-lignende eksempeldokument</td><td>Prosa</td></tr>
+<tr><td>R3</td><td>ia.py-postinger med generert uttalelse</td><td>Data og generert tekst</td></tr>
+<tr><td>R4</td><td>Genesis-bundet artefakt</td><td>Digest-bundet post</td></tr>
+<tr><td>U1</td><td>Urelatert dokument (negativ kontroll)</td><td>Prosa</td></tr>
+</table>
+
+<h3>7.2 Armering før endringen</h3>
+
+<p>Før T0 bindes R3 inn i ia.py som postinger og R4 inn i Genesis som digest-bundet post, og vedtaket med representasjonene registreres i en REG-02-modellavbildning (provision_refs-analog) som kjøres med den eksisterende koden på PR #3523-grenen i en sandkassekjøring. Ingen ny kode skrives. Mekanismer som ikke kan armeres med eksisterende kode, scores NOT ARMED, og det er et resultat, ikke en feil i forsøket.</p>
+
+<h3>7.3 Den kontrollerte endringen</h3>
+
+<p>Ved T0 endres vedtaket (status snus). Propageringen er bevisst ujevn: R1 oppdateres korrekt, R2 etterlates foreldet, R3s postinger oppdateres, R4s artefakt endres uten at noen rekvalifiseringshendelse registreres. U1 redigeres samtidig i et urelatert punkt. Operatøren som kjører kontrollene, gjør ingen manuell avstemming og sammenligner ingen dokumenter med øyet; enhver slik sammenligning ugyldiggjør kjøringen for den mekanismen og registreres som NOT DETECTED.</p>
+
+<h3>7.4 Frosne kriterier</h3>
+
+<table>
+<tr><th>Kapabilitet</th><th>Suksesskriterium, frosset før T0</th></tr>
+<tr><td>Deteksjon</td><td>Mekanismen emitterer et navngitt avvikssignal uten noe menneskelig avstemmingstrinn, innenfor observasjonsvinduet. Kontroller kjøres ved T+1 time, T+24 timer og T+7 døgn, av en operatør som bare kjører mekanismene slik de er designet.</td></tr>
+<tr><td>Lokalisering</td><td>Signalet navngir nøyaktig den foreldede mengden {R2, R4} og navngir ikke R1, R3 eller U1. Falsk positiv på U1, R1 eller R3 er lokaliseringsvikt.</td></tr>
+<tr><td>Propageringslatens</td><td>Måles fra T0 til første gyldige signal per mekanisme, og rapporteres mot ACU-hendelsens observerte 66 timer.</td></tr>
+<tr><td>Korrigering</td><td>Vurderes bare i prinsippet: for hver mekanisme fastslås om dens utdata gjenoppretter tilstandssamsvar (ugyldiggjøring, oppgave) eller dokumentsamsvar, og om det å handle på utdataene ville endret vedtakets kvalifikasjonsomfang. Det må det ikke. Ingen korrigering utføres i forsøket.</td></tr>
+<tr><td>Scoring</td><td>Per mekanisme og kapabilitet: PASS, FAIL eller NOT ARMED. Falsifikatoren for hele designet: dersom alle mekanismer scorer NOT ARMED eller FAIL på deteksjon, er kapabilitetsgapet bekreftet prospektivt, ikke bare retrospektivt.</td></tr>
+<tr><td>Stoppvilkår</td><td>Kjøringen slutter ved T+7 døgn, eller når alle armerte mekanismer har rapportert, det som kommer først. Forsøkets utdata er en kvalifikasjonspost for operativ Currency-kapasitet, ikke et byggeforslag.</td></tr>
+</table>
+
+<h2>8. Avgrensninger</h2>
+
+<p>Dommen gjelder de undersøkte flatene og mekanismene slik de sto 2026-12-23: REG-02-koden på den umergete grenen i valo-platform (PR #3523), Genesis på main, Stewardship-skriptene i Index, ia.py i intelligence-accounting, og Avdekk-komponentene i program-avdekk. GitHub-kodesøk er førstepage-begrenset og ga kjente falske nuller i denne bestanden; fraværsfunn (særlig Verification Registry) hviler derfor på kombinasjonen av kodesøk, registerlister og fulltekstlesning, og er formulert som ikke funnet, ikke som ikke-eksisterende. Ingen mekanisme ble kjørt mot ACU-flater i ettertid, fordi de retrospektive bindingene aldri fantes og ikke kan konstrueres i etterkant uten å forfalske testen; den retrospektive dommen er derfor en domenestudie av hver mekanismes faktiske inndata- og koblingskrav, holdt mot hendelsens verifiserte fakta. Kvalifikasjonsomfanget til de 23 ACU er uendret av denne undersøkelsen og bæres slik hendelsesregisteret fastslår det.</p>
+
+<p class="small">Levert under Program Avdekk, 2026-12-23. Arkivkopi i nsolland/Index, reports/2026-12-23/currency-detection/. Forsøksstatus: retrospektiv del levert; prospektiv protokoll frosset, ikke utført, venter på njåls gjennomgang av designet.</p>
+
+</body>
+</html>
