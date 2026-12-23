@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8">
+<title>Program Avdekk, evidens: ACU Currency-svikt 2026-12-23</title>
+<style>body{font-family:Georgia,serif;color:#000;max-width:56em;margin:2em auto;line-height:1.25;padding:0 1em}h1{line-height:1.15}</style>
+</head><body>
+<h1>Program Avdekk, evidens: ACU Currency-svikt, 2026-12-23</h1>
+<p><strong>Klassifisering:</strong> empirisk evidens, internt tilfelle. Kanonisk hendelsesregister med full tidslinje, flatekart og propageringsundersøkelse ligger i nsolland/Index, reports/2026-12-23/acu-currency-correction/INCIDENT.html. Denne filen registrerer tilfellet for Program Avdekk og Intelligence Stewardship.</p>
+<h2>Funnet</h2>
+<p>De 23 ACU fra COMP-BASE-02 ble kvalifisert på trinn 2 og frosset 2026-12-20 (kvalifikasjon kl. 20:27, frysing kl. 20:53, erklæring i nsolland/Index, Index-commit ab3c73bdc69071592666bbe5fd73d5da133eeced, evidens COMP-BASE-02 og COMP-BASE-03 med dom STØTTET). Likevel bar ACU.md fortsatt statusen «23 experimental ACU. No qualified ACU» og Intelligence Accounting SPEC fortsatt de første 23 som stående eksempel på eksperimentell ACU, frem til korrigeringen 2026-12-23, om lag to døgn og atten timer etter vedtaket. I mellomtiden, 2026-12-21, ble den foreldede SPEC-en kopiert inn i det nye kanoniske repoet nsolland/intelligence-accounting.</p>
+<h2>Hvorfor det hører til Avdekk og Stewardship</h2>
+<p>Avviket er ikke mellom kommunisert og observert kontroll, men av samme art ett lag opp: mellom vedtatt, registrert tilstand og den representasjonen som faktisk konsumeres. Njåls formulering: «Kompetansen kan være både utviklet og kvalifisert, samtidig som systemet konsumerer en foreldet representasjon av den.» Det er forskjellen mellom akkumulert kompetanse og operativt tilgjengelig kompetanse. Kvalifikasjonen fantes i vedtaksdokumentet; statusdokumentene systemet og leserne brukte, sa det motsatte.</p>
+<h2>Årsak, fastslått fra commit-historikken</h2>
+<p>Status levde som manuelt vedlikeholdt prosa, duplisert på tvers av dokumenter. Erklæringen og resultatet ble committet uten at ACU.md eller SPEC ble oppdatert; korreksjonen i COMP-BASE-03-resultatet nådde bare sin egen fil; kopieringsmekanismen flyttet innhold uten å avstemme valuta; og ingen mekanisme i de undersøkte flatene koblet vedtaket til flatene som måtte endres. Oppdagelsen skjedde ved en avstemming i en urelatert gjennomgang (Scale Labs), ikke ved noen propagerings- eller valutakontroll. Ingen ny komponent er bygget eller foreslått i denne registreringen; undersøkelsen gjelder eksisterende mekanismer, og funnene står i det kanoniske hendelsesregisteret.</p>
+<h2>Avgrensning</h2>
+<p>At 23 ACU er kvalifisert på trinn 2, innebærer ikke automatisk at deres økonomiske verdi, overførbarhet eller generative kapasitet er kvalifisert. Erklæringen utelukker uttrykkelig holdbarhet, portabilitet, energiforbruk, økonomisk verdi og vekselkurs mot ACU fra andre domener.</p>
+</body></html>
