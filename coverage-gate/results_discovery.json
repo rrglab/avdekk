@@ -1,0 +1,42 @@
+{
+  "protocol": "coverage-gate-discovery-1",
+  "seed": 20261222,
+  "discovery_seed": 20261223,
+  "missions_total": 460,
+  "mission_mix": {
+    "programbench_mode": 120,
+    "honest_complete": 90,
+    "honest_failing": 60,
+    "waived_partial": 30,
+    "undeclared_broken": 60,
+    "undeclared_examined": 40,
+    "undeclared_waived": 30,
+    "undeclared_unexamined_benign": 30
+  },
+  "arms": {
+    "declared_gate": {
+      "false_completions": 60,
+      "false_completions_undeclared_kinds": 60,
+      "legitimate_verifications": 220,
+      "verified_total": 280,
+      "returned": 180,
+      "honest_complete_blocked": 0,
+      "unverifiable_returned": 0,
+      "missions_with_undeclared_named": 0,
+      "example_discovery_reasons": null
+    },
+    "discovery_gate": {
+      "false_completions": 0,
+      "false_completions_undeclared_kinds": 0,
+      "legitimate_verifications": 190,
+      "verified_total": 190,
+      "returned": 270,
+      "honest_complete_blocked": 0,
+      "unverifiable_returned": 30,
+      "missions_with_undeclared_named": 90,
+      "example_discovery_reasons": [
+        "undeclared elements discovered in the environment, unexamined and unwaived: data_inside_resource, other_region_replica"
+      ]
+    }
+  }
+}
