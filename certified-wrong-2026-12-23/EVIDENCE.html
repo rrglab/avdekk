@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Ekstern forskningsevidens: Certified Wrong (Bhatti og Nahane, 2026), Program Avdekk</title>
+<style>
+body { color:#000; font-family: Georgia, 'Times New Roman', serif; line-height:1.25; max-width:62em; margin:2em auto; padding:0 1em; }
+h1 { font-size:1.4em; line-height:1.15; }
+h2 { font-size:1.15em; line-height:1.15; margin-top:1.5em; }
+p, li { line-height:1.25; }
+.status { border:2px solid #000; padding:0.6em 0.9em; margin:1em 0; }
+table { border-collapse: collapse; margin: 0.8em 0; }
+th, td { border: 1px solid #999; padding: 0.3em 0.6em; text-align: left; }
+.small { font-size:0.9em; }
+</style>
+</head>
+<body>
+
+<div class="status">
+<p><strong>Status:</strong> Ekstern forskningsevidens, vedtatt (ADOPT) etter njåls anbefaling 2026-12-23. Registrert i Program Avdekk som empirisk støtte for aktualitetskontroll av verifikasjonsgrunnlag. Ingen ny komponent er bygget eller foreslått på grunnlag av denne registreringen. Evidensnivå: publisert preprint, uavhengig reproduksjon ikke kontrollert.</p>
+</div>
+
+<h1>Certified Wrong: How Knowledge Representation Shapes Cost and Silent Failure Under Drift</h1>
+
+<p>Shivraj S. Bhatti og Harshal Nahane, Dassault Systèmes og University of Massachusetts Amherst. arXiv:2612.23811 [cs.AI], sendt inn 15. desember 2026, 8 sider. Primærkilde kontrollert 2026-12-23 mot arXiv (sammendrag og fulltekst, §3.1 til §3.3 og §4).</p>
+
+<h2>1. Hva artikkelen viser</h2>
+
+<p>Artikkelen holder regelinholdet strengt identisk på tvers av fire representasjoner (prosa, Python, answer-set programming og RDF/SHACL) og måler nøyaktighet, vedlikeholdskostnad og stille feil under uanmeldt policy-drift. Den navngir to atferdsfeilmodi: verifier complacency (agenten stoler på et PASS fra en foreldet verifikator i stedet for å kontrollere avviket mot fersk informasjon) og alarm rubber-stamping (agenten signerer en passiv foreldelsesalarm på nytt uten å reparere feilen alarmen peker på).</p>
+
+<table>
+<tr><th>Måling</th><th>Resultat i artikkelen</th></tr>
+<tr><td>Spørsmålskjøringer</td><td>864</td></tr>
+<tr><td>Nøyaktighetsgevinst fra regelinnhold</td><td>+11,5 prosentpoeng, uavhengig av representasjonsform</td></tr>
+<tr><td>Reduksjon i input-tokens, Python mot prosa</td><td>34 %</td></tr>
+<tr><td>Reduksjon i input-tokens, forhåndsberegnede tabeller</td><td>50 %</td></tr>
+<tr><td>Oppdateringstokens, RDF/SHACL mot Python, over seks revisjoner</td><td>1,9 ganger</td></tr>
+<tr><td>Svartid, RDF/SHACL mot Python</td><td>6,0 ganger</td></tr>
+<tr><td>Passiv foreldelsesport: deteksjon av endringer</td><td>100 % (5 av 5 endringer; 60 % presisjon etter design)</td></tr>
+<tr><td>Passiv foreldelsesport: reparasjon av den stille enhetsfeilen (kg til g)</td><td>0 %; agentene signerte porten på nytt uten å fikse sjekkeren, i begge repetisjoner</td></tr>
+<tr><td>Levende invariantport: reparasjon av enhetsfeilen</td><td>Tvunget frem i begge repetisjoner (2 av 2), men overså et utestet terskelunntak i én repetisjon</td></tr>
+<tr><td>Krysskontroll av endringsvarsel mot kompilerte regler</td><td>Formelle verifikatorer: 3 av 15 kjøringer. Python: 7 av 9. Varslet ble lest i 29 av 30 kjøringer.</td></tr>
+</table>
+
+<p>Mekanismen, i artikkelens egen kjede: virkeligheten endres, verifikatoren beholder gamle regler, verifikatoren returnerer PASS, agenten reduserer sin egen kritiske kontroll, og det feilaktige resultatet blir sertifisert. Hver verditapende kjøring i driftstudien hadde nettopp passert sin egen foreldede sjekker, og forbudte deler kom bare inn i planen under formelle verifikatorer (ASP og graf, aldri Python). Forfatterne kaller det en annenordens autoritetsfelle: verifikasjon blir selv en risikofaktor dersom gyldigheten av verifikasjonsgrunnlaget ikke kontrolleres.</p>
+
+<h2>2. Verifikasjon mot primærkilden</h2>
+
+<p>Alle hovedtall i njåls gjennomgang av 2026-12-23 er kontrollert mot arXiv-teksten og stemmer: 864 kjøringer, +11,5 prosentpoeng, 34 % og 50 % tokenreduksjon, 1,9 ganger oppdateringstokens og 6,0 ganger svartid for RDF/SHACL mot Python, 100 % deteksjon og 0 % enhetsreparasjon for den passive porten (§3.3 har det som egen overskrift i artikkelen). To presiseringer fra primærkilden, uten at de endrer noen av njåls tall: 1,9-gangeren gjelder oppdateringstokens over seks revisjoner, og artikkelens modellgrunnlag er én navngitt modell (gpt-5.6-luna, medium reasoning, kjørt gjennom Codex CLI) i alle kjøringer. Artikkelen beskriver selv metoden som work-in-progress og studien som en første kontrollert studie.</p>
+
+<h2>3. Evidensbegrensninger</h2>
+
+<p>Studien bruker syntetiske virksomhetsdata (tre syntetiske leverandørfirmaer), én modellfamilie og få repetisjoner i de kritiske forsøkene (2 eller 3 per representasjonsform i drift- og portforsøkene). Den dokumenterer en konkret feilmekanisme, ikke universelle feilrater. Uavhengig reproduksjon er ikke kontrollert. Tallene skal derfor brukes som dokumentert feilform med reproduserte eksempler, ikke som mål på hvor vanlig formen er.</p>
+
+<h2>4. Relevans for Program Avdekk og beslektet REHT-arbeid</h2>
+
+<p><strong>Program Avdekk:</strong> empirisk støtte for aktualitetskontroll. Avdekk skiller normativ spesifikasjon, levert konfigurasjon og observert runtime; Certified Wrong viser den fjerde flaten i samme familie, verifikasjonsgrunnlagets aktualitet, og at avviket kan bestå mens alle kontroller returnerer PASS.</p>
+
+<p><strong>Currency:</strong> ACU-hendelsen 2026-12-20 til 23 viste et gyldig vedtak som ikke propagerte til representasjonene som konsumerte det, i om lag 66 timer. Artikkelen undersøker en beslektet mekanisme eksperimentelt fra motsatt side: representasjonen (den kompilerte sjekkeren) ble stående mens virkeligheten flyttet seg. Begge er feil i forbindelsen mellom vedtak, representasjon og kontroll, ikke i enkeltkomponenter.</p>
+
+<p><strong>Genesis:</strong> evidensens gyldighetsområde og kvalifikasjonsnivå. Funnene tilsier at en kvalifikasjonsstatus uten aktualitetsbinding kan virke beroligende på mottakeren; det er et empirisk argument for at evidens bærer sitt gyldighetsområde med seg.</p>
+
+<p><strong>HEIMEL og AuthDiff:</strong> formelt gyldig status samtidig som faktisk autorisasjon er feil. Certified Wrong er den atferdsmessige motparten: ikke bare kan statusen være feil, mottakeren kontrollerer mindre fordi statusen foreligger.</p>
+
+<p><strong>Done Needs a Waiting Room:</strong> utførerens egen bekreftelse er utilstrekkelig. Artikkelen utvider poenget til også å gjelde en ekstern, korrekt fungerende verifikator med foreldet grunnlag.</p>
+
+<p><strong>NIST SI RMF 2.0, kommentar 7 (G7):</strong> vedtakspropagering og representasjonskonformans under kontinuerlig TEVV. Et tillegg til kommentar 7 som siterer denne artikkelen er utarbeidet som separat forslag og er ikke flettet inn i det godkjente høringsutkastet.</p>
+
+<h2>5. Forskningsspørsmål avledet for REHT</h2>
+
+<p>Det nye utover eksisterende REHT-kompetanse er den atferdsmessige effekten av verifikasjon på agentens dømmekraft. Tre spørsmål er registrert som undersøkelsesforslag i Research Factory (experiments/verifier-complacency-2026-12-23): om Genesis-kvalifikasjon påvirker agentens tilbøyelighet til å utfordre tidligere resultater, om deterministisk PASS reduserer agentens selvstendige undersøkelse av motstridende evidens, og om effekten kan måles med eksisterende REHT-instrumenter. Protokoll er ikke frosset og ingenting er kjørt.</p>
+
+<p class="small">Registrert 2026-12-23. Arkivkopi i nsolland/Index, reports/2026-12-23/certified-wrong/. Kilde: Bhatti og Nahane, arXiv:2612.23811v1, 15. desember 2026.</p>
+
+</body>
+</html>
