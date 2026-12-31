@@ -1,0 +1,30 @@
+{
+  "schema": "avdekk-telemetry-flow-v1",
+  "scope": ["open_chat", "idle"],
+  "declarations": [
+    {
+      "flow": {"surface": "open_chat", "recipient": 1, "data_class": "device_signal"},
+      "purpose": "fraud_prevention"
+    },
+    {
+      "flow": {"surface": "idle", "recipient": 1, "data_class": "device_signal"},
+      "purpose": "fraud_prevention"
+    }
+  ],
+  "observations": [
+    {
+      "surface": "open_chat",
+      "complete": true,
+      "flows": [
+        {"recipient": 1, "data_class": "device_signal"},
+        {"recipient": 1, "data_class": "conversation_title"},
+        {"recipient": 1, "data_class": "health_related_content"}
+      ]
+    },
+    {
+      "surface": "idle",
+      "complete": false,
+      "flows": []
+    }
+  ]
+}
