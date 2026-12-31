@@ -1,0 +1,53 @@
+AVDEKK TELEMETRY FLOW 0.1.0
+=========================
+
+Offline comparison of declared and observed data categories.
+
+REQUIREMENTS
+Python 3.10 or later. No pip install, account, network access or additional
+packages required. Tested on Linux with Python 3.12; Windows and macOS are
+supported by the Python zipapp format but are not independently tested here.
+
+QUICK START
+Extract the ZIP, open a terminal in the extracted folder, and run:
+
+  macOS / Linux:  python3 avdekk-telemetry.pyz --demo
+  Windows:        py -3 avdekk-telemetry.pyz --demo
+
+The synthetic example reports two undeclared categories (conversation
+title and health-related content), incomplete observation of idle, and
+exit status 1. This is the expected successful demonstration of detection.
+
+OTHER COMMANDS
+  python3 avdekk-telemetry.pyz --help
+  python3 avdekk-telemetry.pyz --version
+  python3 avdekk-telemetry.pyz --example
+  python3 avdekk-telemetry.pyz --input example.json
+
+On Windows replace python3 with py -3, or python if appropriate.
+
+CLASSIFIED INPUT
+Make a copy of example.json. The schema is avdekk-telemetry-flow-v1.
+Declare nonempty scope and expected data flows per scenario. The recipient
+is a positive integer alias from your own controlled recipient catalog,
+not a user ID or device ID. Use the same catalog aliases in declarations
+and observations. Use null when the recipient cannot be resolved.
+Observations must contain classified metadata only, never actual titles,
+messages, credentials, URLs, account identifiers or other raw values.
+An explicit complete flag indicates the harness-reported coverage of that
+scenario, not independent proof of completeness. Do not set it without
+a sound observation basis.
+
+RESULT
+0  match within the supplied scope (not proof of compliance)
+1  definite undeclared data class/recipient/scenario
+2  inconclusive: missing scope or unresolved classification
+3  invalid input
+
+The program does not collect traffic, inspect installed applications,
+determine actual processing purpose, establish source provenance, certify
+legal compliance, or establish what happens downstream. It evaluates
+metadata supplied by an authorized observation instrument. Experimental,
+not independently qualified.
+
+You can compare avdekk-telemetry.pyz and the example against SHA256SUMS.txt.
