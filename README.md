@@ -51,3 +51,4 @@ Avdekk Telemetry Flow currently analyses classified data-flow observations. It d
 ## Owner
 
 Avdekk is developed by REHT Research Group.
+Licence: Apache License 2.0 (see LICENSE).
